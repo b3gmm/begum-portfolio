@@ -101,8 +101,8 @@
     }
 
     .atelier-prop.left-tape {
-      left: -240px; top: 22%;
-      transform: translateX(calc(var(--atelier-p, 0) * 265px)) rotate(calc((1 - var(--atelier-p, 0)) * -10deg));
+      left: -260px; top: 20%;
+      transform: translateX(calc(var(--atelier-p, 0) * 290px)) rotate(calc((1 - var(--atelier-p, 0)) * -8deg));
     }
     .atelier-prop.left-pins {
       left: -220px; bottom: 16%;
@@ -112,9 +112,9 @@
       right: -300px; top: 15%;
       transform: translateX(calc(var(--atelier-p, 0) * -320px)) rotate(calc((1 - var(--atelier-p, 0)) * 6deg));
     }
-    .atelier-prop.right-form {
-      right: -250px; bottom: 8%;
-      transform: translateX(calc(var(--atelier-p, 0) * -280px)) translateY(calc((1 - var(--atelier-p, 0)) * 26px));
+    .atelier-prop.right-threads {
+      right: -250px; bottom: 12%;
+      transform: translateX(calc(var(--atelier-p, 0) * -285px)) translateY(calc((1 - var(--atelier-p, 0)) * 24px));
     }
 
     .chrome-top {
@@ -177,7 +177,7 @@
       box-shadow: 0 28px 60px rgba(18, 18, 17, 0.22);
     }
 
-    /* GERÇEKÇİ 6-HALKALI (3+3) KROM MEKANİZMA (ChatGPT.jpg & Henrik Nygren.jpg referanslı) */
+    /* GERÇEKÇİ 6-HALKALI (3+3) KROM MEKANİZMA — HEM KAPALI HEM AÇIKTA DELİKLERDEN GEÇER */
     .binder-mechanism {
       position: absolute;
       left: -13px;
@@ -186,15 +186,12 @@
       width: 26px;
       z-index: 950;
       pointer-events: none;
-      transform: translateZ(46px);
+      transform: translateZ(48px);
       display: flex;
       align-items: center;
       justify-content: center;
-      /* Kapalıyken sol yarısı görünür; açıldıkça orta metal şerit ve 3+3 halkalar ortaya çıkar */
-      clip-path: inset(0 calc((1 - var(--ring-open, 0)) * 50%) 0 0);
     }
 
-    /* Dikey krom metal omurga şeridi */
     .mechanism-bar {
       position: relative;
       width: 12px;
@@ -213,9 +210,9 @@
         inset 0 -2px 3px rgba(0, 0, 0, 0.45),
         2px 0 6px rgba(0, 0, 0, 0.28),
         -2px 0 6px rgba(0, 0, 0, 0.22);
+      opacity: calc(0.18 + var(--ring-open, 0) * 0.82);
     }
 
-    /* Perçin / vida delikleri */
     .mechanism-bar::before,
     .mechanism-bar::after {
       content: "";
@@ -235,7 +232,7 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: 44px;
+      width: 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -244,11 +241,10 @@
     .ring-group.top { top: 14%; }
     .ring-group.bottom { bottom: 14%; }
 
-    /* İnce metal halka (kağıt deliklerinden geçen gerçekçi krom yay) */
     .chrome-ring {
       position: relative;
       width: 100%;
-      height: 9px;
+      height: 8px;
       border-radius: 999px;
       background: linear-gradient(
         180deg,
@@ -259,19 +255,25 @@
         #2b2926 100%
       );
       box-shadow:
-        0 2px 3px rgba(0, 0, 0, 0.38),
+        0 2px 3px rgba(0, 0, 0, 0.4),
         inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      /* Kapalıyken sol yarısı görünür; açılınca deliklerden tam geçerek iki sayfayı bağlar */
+      transform-origin: center center;
+      transform: translateX(calc((1 - var(--ring-open, 0)) * -4px));
     }
 
-    /* Sayfalardaki 6 delik (3+3) */
+    /* HEM ÖN HEM ARKA YÜZDE AYNA HİZALI 6 DELİK (3+3) */
     .punch-holes {
       position: absolute;
-      left: 7px;
-      top: 0; bottom: 0;
+      top: 0;
+      bottom: 0;
       width: 10px;
       pointer-events: none;
       z-index: 30;
     }
+    .sheet-front .punch-holes { left: 9px; }
+    .sheet-back .punch-holes { right: 9px; }
+
     .punch-group {
       position: absolute;
       left: 0;
@@ -285,12 +287,12 @@
     .punch-group.bottom { bottom: 14%; }
     .punch-group i {
       display: block;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background: #232220;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
     }
 
     .cast-shadow {
@@ -304,7 +306,6 @@
       transform: translateZ(-1px);
     }
 
-    /* SIFIR BOŞLUKLU 3D YAPRAK (radius kalınlığa göre küçültüldü: 2px) */
     .sheet {
       position: absolute;
       inset: 0;
@@ -345,7 +346,6 @@
       overflow: hidden;
     }
 
-    /* Kenar şeritleri tam merkezlenmiş — ön ve arka yüzle sıfır boşluk */
     .edge-right {
       position: absolute;
       top: 0;
@@ -512,11 +512,24 @@
     <path d="M13.5 23.5L32 11" stroke="#121211" stroke-width="2.2" stroke-linecap="round" />
   </svg>
 
+  <!-- YENİLENMİŞ MEZURA: 1 2 3 4 5 6 7 8 9 SAYILI -->
   <div class="atelier-prop left-tape" id="propTape" aria-hidden="true">
-    <svg width="210" height="120" viewBox="0 0 210 120" fill="none">
-      <path d="M8 78C56 26 112 104 198 34" stroke="#121211" stroke-width="28" stroke-linecap="round" />
-      <path d="M8 78C56 26 112 104 198 34" stroke="#f3dc6b" stroke-width="24" stroke-linecap="round" />
-      <path d="M22 65V86M42 54V74M62 49V69M82 62V82M102 76V96M122 76V96M142 63V83M162 49V69M182 38V58" stroke="#121211" stroke-width="2" />
+    <svg width="248" height="84" viewBox="0 0 248 84" fill="none">
+      <rect x="6" y="18" width="236" height="44" rx="5" fill="#f3dc6b" stroke="#121211" stroke-width="2.4" />
+      <path d="M6 26H242" stroke="#121211" stroke-width="0.9" opacity="0.25" />
+      <!-- Uzun ve kısa ölçü çentikleri -->
+      <path d="M24 18V34M37 18V27M50 18V34M63 18V27M76 18V34M89 18V27M102 18V34M115 18V27M128 18V34M141 18V27M154 18V34M167 18V27M180 18V34M193 18V27M206 18V34M219 18V27M232 18V34" stroke="#121211" stroke-width="1.8" />
+      <g fill="#121211" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+        <text x="24" y="51">1</text>
+        <text x="50" y="51">2</text>
+        <text x="76" y="51">3</text>
+        <text x="102" y="51">4</text>
+        <text x="128" y="51">5</text>
+        <text x="154" y="51">6</text>
+        <text x="180" y="51">7</text>
+        <text x="206" y="51">8</text>
+        <text x="232" y="51">9</text>
+      </g>
     </svg>
   </div>
 
@@ -565,36 +578,28 @@
     </svg>
   </div>
 
-  <div class="atelier-prop right-form" id="propForm" aria-hidden="true">
-    <svg width="190" height="275" viewBox="0 0 190 275" fill="none">
-      <defs>
-        <linearGradient id="linenTone" x1="0" y1="0" x2="1" y2="0.4">
-          <stop offset="0%" stop-color="#f3ece0" />
-          <stop offset="52%" stop-color="#e1d6c5" />
-          <stop offset="100%" stop-color="#bfaead" />
-        </linearGradient>
-        <linearGradient id="woodStand" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#7c5c43" />
-          <stop offset="50%" stop-color="#9e7a5c" />
-          <stop offset="100%" stop-color="#5c422f" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="95" cy="24" rx="14" ry="7" fill="url(#woodStand)" stroke="#232220" stroke-width="1.8" />
-      <rect x="85" y="24" width="20" height="16" rx="2" fill="url(#linenTone)" stroke="#232220" stroke-width="1.6" />
-      <ellipse cx="95" cy="18" rx="6" ry="5" fill="#6d4f38" stroke="#232220" stroke-width="1.5" />
-      <path d="M58 46 C72 39 118 39 132 46 C142 54 146 68 141 82 C137 94 128 106 124 122 C121 134 124 146 130 158 C134 166 136 174 134 180 H56 C54 174 56 166 60 158 C66 146 69 134 66 122 C62 106 53 94 49 82 C44 68 48 54 58 46 Z" fill="url(#linenTone)" stroke="#232220" stroke-width="2" stroke-linejoin="round" />
-      <path d="M95 41V180" stroke="#4f4c46" stroke-width="1.2" stroke-dasharray="4 3" />
-      <path d="M74 44 C78 78 74 114 78 180" stroke="#5d544c" stroke-width="1" stroke-dasharray="3 3" opacity="0.8" />
-      <path d="M116 44 C112 78 116 114 112 180" stroke="#5d544c" stroke-width="1" stroke-dasharray="3 3" opacity="0.8" />
-      <path d="M50 84 Q95 96 140 84" stroke="#232220" stroke-width="1.4" opacity="0.7" />
-      <path d="M64 124 Q95 130 126 124" stroke="#b9647c" stroke-width="1.8" opacity="0.9" />
-      <path d="M56 156 Q95 166 134 156" stroke="#4f4c46" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.7" />
-      <ellipse cx="95" cy="180" rx="39" ry="6" fill="url(#woodStand)" stroke="#232220" stroke-width="1.6" />
-      <rect x="91" y="185" width="8" height="44" rx="2" fill="url(#woodStand)" stroke="#232220" stroke-width="1.5" />
-      <path d="M95 224 L54 260" stroke="url(#woodStand)" stroke-width="7" stroke-linecap="round" />
-      <path d="M95 224 L136 260" stroke="url(#woodStand)" stroke-width="7" stroke-linecap="round" />
-      <path d="M95 224 L95 266" stroke="url(#woodStand)" stroke-width="6.5" stroke-linecap="round" />
-      <ellipse cx="95" cy="267" rx="54" ry="5" fill="#121211" opacity="0.16" />
+  <!-- CANSIZ MANKEN YERİNE RENKLİ İPLİK MAKARALARI -->
+  <div class="atelier-prop right-threads" id="propThreads" aria-hidden="true">
+    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+      <!-- Pembe makara -->
+      <rect x="24" y="24" width="44" height="90" rx="5" fill="#f4b6d8" stroke="#121211" stroke-width="2.2" />
+      <path d="M24 38H68M24 50H68M24 62H68M24 74H68M24 86H68M24 98H68" stroke="#c86ea1" stroke-width="1.6" />
+      <rect x="18" y="16" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
+      <rect x="18" y="112" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
+      <path d="M46 122 C46 150 22 154 20 176" stroke="#c86ea1" stroke-width="2.4" stroke-linecap="round" />
+
+      <!-- Mavi makara -->
+      <rect x="90" y="42" width="44" height="86" rx="5" fill="#9ec5f8" stroke="#121211" stroke-width="2.2" />
+      <path d="M90 56H134M90 68H134M90 80H134M90 92H134M90 104H134M90 116H134" stroke="#4f82c4" stroke-width="1.6" />
+      <rect x="84" y="34" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
+      <rect x="84" y="126" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
+      <path d="M112 136 C118 158 148 152 156 174" stroke="#4f82c4" stroke-width="2.4" stroke-linecap="round" />
+
+      <!-- Sarı makara -->
+      <rect x="150" y="14" width="42" height="82" rx="5" fill="#f3dc6b" stroke="#121211" stroke-width="2.2" />
+      <path d="M150 28H192M150 40H192M150 52H192M150 64H192M150 76H192M150 88H192" stroke="#c2a424" stroke-width="1.6" />
+      <rect x="144" y="6" width="54" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
+      <rect x="144" y="94" width="54" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
     </svg>
   </div>
 
@@ -607,7 +612,6 @@
 
       <main class="binder-stage">
         <div class="binder-spine-shell" id="binderShell">
-          <!-- GERÇEKÇİ 3+3 KROM MEKANİZMA -->
           <div class="binder-mechanism" id="binderMechanism" aria-hidden="true">
             <div class="mechanism-bar">
               <div class="ring-group top">
@@ -649,7 +653,7 @@
     const PAGES = [
       {
         id: "cover", nav: "Cover", folio: "00 / 2CM", issue: "Folio 2026",
-        title: "Editorial\nBinder.", note: "Kapalıyken halkaların yarısı görünür; açılınca orta mekanizma ortaya çıkar.",
+        title: "Editorial\nBinder.", note: "Kapalıyken ve açıkken metal tokalar deliklerden geçer.",
         bg: "#efe3d8", backBg: "#dfd0c2", accent: "#f4b6d8", isCover: true, plates: 2, images: []
       },
       {
@@ -687,7 +691,7 @@
       document.getElementById("propTape"),
       document.getElementById("propPins"),
       document.getElementById("propMachine"),
-      document.getElementById("propForm")
+      document.getElementById("propThreads")
     ];
 
     const totalScrollable = Math.max(1, (PAGES.length - 1) * SCROLL_PER_PAGE);
@@ -695,6 +699,15 @@
 
     const sheetEls = [];
     const navEls = [];
+
+    function createPunchHoles() {
+      const holes = document.createElement("div");
+      holes.className = "punch-holes";
+      holes.innerHTML =
+        '<div class="punch-group top"><i></i><i></i><i></i></div>' +
+        '<div class="punch-group bottom"><i></i><i></i><i></i></div>';
+      return holes;
+    }
 
     PAGES.forEach((page, i) => {
       const sheet = document.createElement("article");
@@ -705,13 +718,7 @@
 
       const front = document.createElement("div");
       front.className = "sheet-front";
-
-      const holes = document.createElement("div");
-      holes.className = "punch-holes";
-      holes.innerHTML =
-        '<div class="punch-group top"><i></i><i></i><i></i></div>' +
-        '<div class="punch-group bottom"><i></i><i></i><i></i></div>';
-      front.appendChild(holes);
+      front.appendChild(createPunchHoles());
 
       const shade = document.createElement("div");
       shade.className = "crease-shade";
@@ -742,6 +749,7 @@
 
       const back = document.createElement("div");
       back.className = "sheet-back";
+      back.appendChild(createPunchHoles());
       sheet.appendChild(back);
 
       ["edge-right", "edge-top", "edge-bottom"].forEach((cls) => {
