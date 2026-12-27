@@ -403,4 +403,285 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       background: rgba(255, 255, 255, 0.9);
-      padding: 4px
+      padding: 4px 7px;
+      border: 1px solid rgba(18, 18, 17, 0.2);
+      transition: transform 0.3s ease, background 0.25s ease;
+    }
+    .plate:hover span {
+      transform: translateX(4px);
+      background: var(--plate-accent, var(--yellow));
+    }
+
+    .sheet-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: 10px;
+    }
+
+    .chrome-bottom {
+      position: relative;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px 18px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(231, 226, 216, 0.72);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .progress-rule {
+      width: min(260px, 42vw);
+      height: 3px;
+      background: rgba(18, 18, 17, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-rule > i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .chrome-top, .chrome-bottom { padding: 12px 16px; }
+      .binder-rings { left: -14px; width: 34px; }
+      .sheet.is-cover { --board-depth: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-track" id="scrollTrack">
+    <div class="viewport-stage">
+      <header class="chrome-top">
+        <span>Begüm — Binder 01</span>
+        <nav class="index-strip" id="indexStrip" aria-label="Yaprak indeksi"></nav>
+      </header>
+
+      <main class="binder-stage">
+        <div class="binder-spine-shell" id="binderShell">
+          <div class="binder-rings" id="ringsBox">
+            <img
+              src="assets/binder-rings.png"
+              alt="Metal binder halkaları"
+              onerror="this.remove(); document.getElementById('ringsBox').classList.add('fallback');"
+            />
+          </div>
+          <div id="sheetsContainer"></div>
+        </div>
+      </main>
+
+      <footer class="chrome-bottom">
+        <span>Aşağı kaydır — kalın kapak sağdan sola açılır</span>
+        <div class="progress-rule"><i id="progressFill"></i></div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = [
+      {
+        id: "cover",
+        nav: "Cover",
+        folio: "00 / 2CM",
+        issue: "Folio 2026",
+        title: "Editorial\nBinder.",
+        note: "2 cm kalınlığında kapak. Aşağı kaydırdıkça sağdan sola derinlikli biçimde açılır.",
+        bg: "#efe3d8",
+        accent: "#f4b6d8",
+        isCover: true,
+        plates: 2,
+        images: []
+      },
+      {
+        id: "outdoor",
+        nav: "01 Outdoor",
+        folio: "01 / A4",
+        issue: "6-Look Tech Pack",
+        title: "Camping &\nTrail-Running",
+        note: "Soğuk taş-gri kağıt üzerinde CM ölçüler, Pantone ve aksesuar plakaları.",
+        bg: "#dfe4e6",
+        accent: "#9ec5f8",
+        isCover: false,
+        plates: 4,
+        images: []
+      },
+      {
+        id: "beachwear",
+        nav: "02 Beach",
+        folio: "02 / A4",
+        issue: "Resort Study",
+        title: "Beachwear\nArchive",
+        note: "Sıcak limon/krem yaprak — kumaş kartı ve silüet plakaları.",
+        bg: "#f7f0d4",
+        accent: "#f3dc6b",
+        isCover: false,
+        plates: 4,
+        images: []
+      },
+      {
+        id: "careerwear",
+        nav: "03 Career",
+        folio: "03 / A4",
+        issue: "Tailoring",
+        title: "Career Wear\nSpread",
+        note: "Açık nane-krem yaprak — teknik çizim ve kalıp slotları.",
+        bg: "#e3f2e8",
+        accent: "#9be5b8",
+        isCover: false,
+        plates: 4,
+        images: []
+      },
+      {
+        id: "couture",
+        nav: "04 Couture",
+        folio: "04 / A4",
+        issue: "Upcoming Slot",
+        title: "Couture\nFuture Folio",
+        note: "Pembe-krem arşiv sayfası — yeni koleksiyon parçaları için hazır.",
+        bg: "#f8e4ef",
+        accent: "#f4b6d8",
+        isCover: false,
+        plates: 2,
+        images: []
+      }
+    ];
+
+    const SCROLL_PER_PAGE = 820;
+    const scrollTrack = document.getElementById("scrollTrack");
+    const sheetsContainer = document.getElementById("sheetsContainer");
+    const indexStrip = document.getElementById("indexStrip");
+    const progressFill = document.getElementById("progressFill");
+
+    const totalScrollable = Math.max(1, (PAGES.length - 1) * SCROLL_PER_PAGE);
+    scrollTrack.style.height = `${totalScrollable + window.innerHeight}px`;
+
+    const sheetEls = [];
+    const navEls = [];
+
+    PAGES.forEach((page, i) => {
+      const sheet = document.createElement("article");
+      sheet.className = "sheet" + (page.isCover ? " is-cover" : "");
+      sheet.style.zIndex = String(PAGES.length - i);
+      sheet.style.setProperty("--sheet-bg", page.bg);
+      sheet.style.setProperty("--plate-accent", page.accent);
+
+      const face = document.createElement("div");
+      face.className = "board-face";
+
+      const shade = document.createElement("div");
+      shade.className = "crease-shade";
+      face.appendChild(shade);
+
+      const inner = document.createElement("div");
+      inner.className = "sheet-inner";
+
+      const platesHtml = Array.from({ length: page.plates }, (_, p) => {
+        const src = page.images[p];
+        const emptyCls = src ? "" : " is-empty";
+        return `
+          <div class="plate${emptyCls}">
+            ${src ? `<img src="${src}" alt="${page.nav} plate ${p + 1}" />` : ""}
+            <span>Plate ${String(p + 1).padStart(2, "0")}</span>
+          </div>
+        `;
+      }).join("");
+
+      inner.innerHTML = `
+        <div class="sheet-meta">
+          <span>${page.folio}</span>
+          <span class="accent-bar" aria-hidden="true">
+            <i class="pk"></i><i class="yl"></i><i class="gn"></i><i class="bl"></i>
+          </span>
+          <span>${page.issue}</span>
+        </div>
+        <div class="hero-folio">
+          <h1>${page.title.replace("\n", "<br />")}</h1>
+          <p>${page.note}</p>
+          <div class="spread-grid">${platesHtml}</div>
+        </div>
+        <div class="sheet-foot">
+          <span>Begüm — Fashion Design</span>
+          <span>A4 210 × 297 MM</span>
+        </div>
+      `;
+
+      face.appendChild(inner);
+      sheet.appendChild(face);
+
+      if (page.isCover) {
+        ["board-edge-right", "board-edge-bottom", "board-edge-top"].forEach((cls) => {
+          const edge = document.createElement("div");
+          edge.className = cls;
+          sheet.appendChild(edge);
+        });
+      }
+
+      sheetsContainer.appendChild(sheet);
+      sheetEls.push({ el: sheet, shade, isCover: page.isCover });
+
+      const navBtn = document.createElement("button");
+      navBtn.type = "button";
+      navBtn.className = "index-link";
+      navBtn.textContent = page.nav;
+      navBtn.onclick = () => {
+        window.scrollTo({ top: i * SCROLL_PER_PAGE, behavior: "smooth" });
+      };
+      indexStrip.appendChild(navBtn);
+      navEls.push(navBtn);
+    });
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    function updatePages() {
+      const y = window.scrollY;
+      const overall = clamp01(y / totalScrollable);
+      progressFill.style.width = `${overall * 100}%`;
+
+      const currentFloat = y / SCROLL_PER_PAGE;
+      const activeIdx = Math.min(PAGES.length - 1, Math.round(currentFloat));
+
+      navEls.forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
+
+      sheetEls.forEach(({ el, shade, isCover }, i) => {
+        if (i === PAGES.length - 1) {
+          el.style.transform = "rotateY(0deg) translateX(0px)";
+          shade.style.opacity = "0";
+          return;
+        }
+        const t = clamp01(currentFloat - i);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const maxAngle = isCover ? -152 : -166;
+        const angle = eased * maxAngle;
+        const shiftX = -eased * (isCover ? 34 : 24);
+        const liftZ = isCover ? Math.sin(eased * Math.PI) * 28 : 0;
+
+        el.style.transform = `translateX(${shiftX}px) translateZ(${liftZ}px) rotateY(${angle}deg)`;
+        shade.style.opacity = String((Math.sin(eased * Math.PI) * 0.85).toFixed(3));
+      });
+    }
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updatePages();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updatePages();
+  </script>
+</body>
+</html>
