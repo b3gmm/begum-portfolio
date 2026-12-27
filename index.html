@@ -38,20 +38,21 @@
       body, a, button, .plate { cursor: none; }
     }
 
+    /* Gerçekçi terzi makası imleç */
     .tailor-cursor {
       position: fixed;
       left: 0;
       top: 0;
-      width: 34px;
-      height: 34px;
+      width: 52px;
+      height: 28px;
       pointer-events: none;
       z-index: 9999;
-      transform: translate(-6px, -6px);
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+      transform: translate(-3px, -14px);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
       transition: transform 0.08s linear;
     }
     .tailor-cursor.is-hover {
-      transform: translate(-6px, -6px) rotate(-18deg) scale(1.14);
+      transform: translate(-3px, -14px) rotate(-14deg) scale(1.08);
     }
     @media (pointer: coarse) {
       .tailor-cursor { display: none; }
@@ -97,24 +98,24 @@
       opacity: calc(var(--atelier-p, 0) * 0.98);
       transition: opacity 0.2s ease;
       will-change: transform, opacity;
-      filter: drop-shadow(0 16px 28px rgba(18, 18, 17, 0.22));
+      filter: drop-shadow(0 12px 22px rgba(18, 18, 17, 0.16));
     }
 
     .atelier-prop.left-tape {
-      left: -260px; top: 20%;
-      transform: translateX(calc(var(--atelier-p, 0) * 290px)) rotate(calc((1 - var(--atelier-p, 0)) * -8deg));
+      left: -240px; top: 14%;
+      transform: translateX(calc(var(--atelier-p, 0) * 270px)) rotate(calc((1 - var(--atelier-p, 0)) * -10deg));
     }
-    .atelier-prop.left-pins {
-      left: -220px; bottom: 16%;
-      transform: translateX(calc(var(--atelier-p, 0) * 250px)) rotate(calc(var(--atelier-p, 0) * 6deg));
+    .atelier-prop.left-form {
+      left: -220px; bottom: 8%;
+      transform: translateX(calc(var(--atelier-p, 0) * 255px)) translateY(calc((1 - var(--atelier-p, 0)) * 20px));
     }
     .atelier-prop.right-machine {
-      right: -300px; top: 15%;
-      transform: translateX(calc(var(--atelier-p, 0) * -320px)) rotate(calc((1 - var(--atelier-p, 0)) * 6deg));
+      right: -280px; top: 14%;
+      transform: translateX(calc(var(--atelier-p, 0) * -305px)) rotate(calc((1 - var(--atelier-p, 0)) * 6deg));
     }
-    .atelier-prop.right-threads {
-      right: -250px; bottom: 12%;
-      transform: translateX(calc(var(--atelier-p, 0) * -285px)) translateY(calc((1 - var(--atelier-p, 0)) * 24px));
+    .atelier-prop.right-cushion {
+      right: -240px; bottom: 11%;
+      transform: translateX(calc(var(--atelier-p, 0) * -275px)) translateY(calc((1 - var(--atelier-p, 0)) * 22px));
     }
 
     .chrome-top {
@@ -177,7 +178,7 @@
       box-shadow: 0 28px 60px rgba(18, 18, 17, 0.22);
     }
 
-    /* GERÇEKÇİ 6-HALKALI (3+3) KROM MEKANİZMA — HEM KAPALI HEM AÇIKTA DELİKLERDEN GEÇER */
+    /* GERÇEKÇİ 6-HALKALI (3+3) KROM MEKANİZMA — KAPALIYKEN DE %100 NET VE OPAK */
     .binder-mechanism {
       position: absolute;
       left: -13px;
@@ -190,6 +191,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      opacity: 1;
     }
 
     .mechanism-bar {
@@ -197,20 +199,20 @@
       width: 12px;
       height: 100%;
       border-radius: 6px;
+      opacity: 1;
       background: linear-gradient(
         90deg,
-        #5e5a55 0%,
-        #cfcbc5 22%,
+        #4a4743 0%,
+        #d4d0ca 22%,
         #ffffff 42%,
-        #8f8a82 68%,
-        #423f3b 100%
+        #8a857e 68%,
+        #353330 100%
       );
       box-shadow:
-        inset 0 2px 3px rgba(255, 255, 255, 0.75),
-        inset 0 -2px 3px rgba(0, 0, 0, 0.45),
-        2px 0 6px rgba(0, 0, 0, 0.28),
-        -2px 0 6px rgba(0, 0, 0, 0.22);
-      opacity: calc(0.18 + var(--ring-open, 0) * 0.82);
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.48),
+        2px 0 6px rgba(0, 0, 0, 0.30),
+        -2px 0 6px rgba(0, 0, 0, 0.24);
     }
 
     .mechanism-bar::before,
@@ -222,8 +224,8 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #666, #1f1e1c);
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.8);
+      background: radial-gradient(circle at 35% 35%, #666, #1a1917);
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.85);
     }
     .mechanism-bar::before { top: 2.2%; }
     .mechanism-bar::after { bottom: 2.2%; }
@@ -246,23 +248,22 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
+      opacity: 1;
       background: linear-gradient(
         180deg,
-        #3f3c38 0%,
-        #a8a39b 22%,
+        #33312d 0%,
+        #b0aba3 22%,
         #ffffff 45%,
-        #8a857e 74%,
-        #2b2926 100%
+        #847f78 74%,
+        #22201d 100%
       );
       box-shadow:
-        0 2px 3px rgba(0, 0, 0, 0.4),
-        inset 0 1px 1px rgba(255, 255, 255, 0.85);
-      /* Kapalıyken sol yarısı görünür; açılınca deliklerden tam geçerek iki sayfayı bağlar */
+        0 2px 4px rgba(0, 0, 0, 0.44),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
       transform-origin: center center;
       transform: translateX(calc((1 - var(--ring-open, 0)) * -4px));
     }
 
-    /* HEM ÖN HEM ARKA YÜZDE AYNA HİZALI 6 DELİK (3+3) */
     .punch-holes {
       position: absolute;
       top: 0;
@@ -347,50 +348,21 @@
     }
 
     .edge-right {
-      position: absolute;
-      top: 0;
-      right: calc(var(--thickness) / -2);
-      width: var(--thickness);
-      height: 100%;
-      transform-origin: center center;
-      transform: rotateY(90deg);
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--stock-edge) 0px,
-        var(--stock-edge) 2px,
-        var(--stock-edge-dark) 2px,
-        var(--stock-edge-dark) 3px
-      );
+      position: absolute; top: 0; right: calc(var(--thickness) / -2);
+      width: var(--thickness); height: 100%; transform-origin: center center; transform: rotateY(90deg);
+      background: repeating-linear-gradient(to bottom, var(--stock-edge) 0px, var(--stock-edge) 2px, var(--stock-edge-dark) 2px, var(--stock-edge-dark) 3px);
     }
     .sheet.is-cover .edge-right {
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--cover-edge) 0px,
-        var(--cover-edge) 2px,
-        var(--cover-edge-dark) 2px,
-        var(--cover-edge-dark) 3px
-      );
+      background: repeating-linear-gradient(to bottom, var(--cover-edge) 0px, var(--cover-edge) 2px, var(--cover-edge-dark) 2px, var(--cover-edge-dark) 3px);
     }
-
     .edge-top {
-      position: absolute;
-      top: calc(var(--thickness) / -2);
-      left: 0;
-      width: 100%;
-      height: var(--thickness);
-      transform-origin: center center;
-      transform: rotateX(90deg);
+      position: absolute; top: calc(var(--thickness) / -2); left: 0;
+      width: 100%; height: var(--thickness); transform-origin: center center; transform: rotateX(90deg);
       background: linear-gradient(to bottom, #e8dfd0, var(--stock-edge-dark));
     }
-
     .edge-bottom {
-      position: absolute;
-      bottom: calc(var(--thickness) / -2);
-      left: 0;
-      width: 100%;
-      height: var(--thickness);
-      transform-origin: center center;
-      transform: rotateX(-90deg);
+      position: absolute; bottom: calc(var(--thickness) / -2); left: 0;
+      width: 100%; height: var(--thickness); transform-origin: center center; transform: rotateX(-90deg);
       background: linear-gradient(to top, var(--stock-edge-dark), var(--stock-edge));
     }
 
@@ -402,14 +374,7 @@
 
     .crease-shade {
       position: absolute; inset: 0; pointer-events: none; z-index: 25; opacity: 0;
-      background: linear-gradient(
-        102deg,
-        rgba(0, 0, 0, 0.42) 0%,
-        rgba(0, 0, 0, 0.14) 24%,
-        transparent 58%,
-        rgba(255, 255, 255, 0.30) 92%,
-        rgba(0, 0, 0, 0.26) 100%
-      );
+      background: linear-gradient(102deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.14) 24%, transparent 58%, rgba(255, 255, 255, 0.30) 92%, rgba(0, 0, 0, 0.26) 100%);
     }
 
     .sheet-inner {
@@ -505,101 +470,143 @@
   </style>
 </head>
 <body>
-  <svg class="tailor-cursor" id="tailorCursor" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-    <circle cx="9" cy="10" r="5" stroke="#121211" stroke-width="2" fill="#f4b6d8" />
-    <circle cx="9" cy="26" r="5" stroke="#121211" stroke-width="2" fill="#f3dc6b" />
-    <path d="M13.5 12.5L32 25" stroke="#121211" stroke-width="2.2" stroke-linecap="round" />
-    <path d="M13.5 23.5L32 11" stroke="#121211" stroke-width="2.2" stroke-linecap="round" />
+  <!-- Gerçekçi terzi makası imleç -->
+  <svg class="tailor-cursor" id="tailorCursor" viewBox="0 0 110 52" fill="none" aria-hidden="true">
+    <path d="M4 28 L66 22 L70 28 L4 31 Z" fill="#cfd3d6" stroke="#181715" stroke-width="2" stroke-linejoin="round" />
+    <path d="M6 28 L64 26 L68 30 L8 31 Z" fill="#232220" opacity="0.22" />
+    <path d="M64 24 C72 22 80 18 85 11 C89 6 97 7 98 13 C99 19 92 24 85 24 L68 26" stroke="#181715" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="91" cy="14" rx="5.5" ry="4" stroke="#181715" stroke-width="2.2" fill="none" />
+    <path d="M62 28 C72 30 82 34 90 42 C96 47 104 42 103 34 C102 27 93 26 84 28 L66 29" stroke="#181715" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="92" cy="36" rx="8.5" ry="5.5" stroke="#181715" stroke-width="2.2" fill="none" />
+    <circle cx="52" cy="26.5" r="2.2" fill="#181715" />
   </svg>
 
-  <!-- YENİLENMİŞ MEZURA: 1 2 3 4 5 6 7 8 9 SAYILI -->
+  <!-- Sol üst: Kıvrımlı eskiz mezura (sayılı) -->
   <div class="atelier-prop left-tape" id="propTape" aria-hidden="true">
-    <svg width="248" height="84" viewBox="0 0 248 84" fill="none">
-      <rect x="6" y="18" width="236" height="44" rx="5" fill="#f3dc6b" stroke="#121211" stroke-width="2.4" />
-      <path d="M6 26H242" stroke="#121211" stroke-width="0.9" opacity="0.25" />
-      <!-- Uzun ve kısa ölçü çentikleri -->
-      <path d="M24 18V34M37 18V27M50 18V34M63 18V27M76 18V34M89 18V27M102 18V34M115 18V27M128 18V34M141 18V27M154 18V34M167 18V27M180 18V34M193 18V27M206 18V34M219 18V27M232 18V34" stroke="#121211" stroke-width="1.8" />
-      <g fill="#121211" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
-        <text x="24" y="51">1</text>
-        <text x="50" y="51">2</text>
-        <text x="76" y="51">3</text>
-        <text x="102" y="51">4</text>
-        <text x="128" y="51">5</text>
-        <text x="154" y="51">6</text>
-        <text x="180" y="51">7</text>
-        <text x="206" y="51">8</text>
-        <text x="232" y="51">9</text>
+    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+      <path d="M128 18 C128 52 146 76 146 106 C146 138 118 158 84 150 C48 142 36 106 54 78 C66 60 88 58 96 76 C104 94 90 116 74 114 C62 112 58 96 68 88" stroke="#181715" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M128 18 C128 52 146 76 146 106 C146 138 118 158 84 150 C48 142 36 106 54 78 C66 60 88 58 96 76 C104 94 90 116 74 114 C62 112 58 96 68 88" stroke="#faf8f3" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M118 22H138M119 36H139M124 52H143M132 68H151M135 84H154M135 100H155M131 118H149M118 134H134M98 142H110M78 140H86M60 128H72M48 110H64M46 92H64M54 74H70" stroke="#181715" stroke-width="1.6" />
+      <g fill="#181715" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">
+        <text x="128" y="33">1</text>
+        <text x="131" y="48">2</text>
+        <text x="136" y="64">3</text>
+        <text x="143" y="80">4</text>
+        <text x="145" y="96">5</text>
+        <text x="143" y="114">6</text>
+        <text x="128" y="132">7</text>
+        <text x="106" y="148">8</text>
+        <text x="82" y="148">9</text>
+        <text x="58" y="128">10</text>
+        <text x="53" y="102">11</text>
       </g>
     </svg>
   </div>
 
-  <div class="atelier-prop left-pins" id="propPins" aria-hidden="true">
-    <svg width="200" height="150" viewBox="0 0 200 150" fill="none">
-      <line x1="20" y1="120" x2="145" y2="28" stroke="#121211" stroke-width="3" stroke-linecap="round" />
-      <circle cx="152" cy="23" r="14" fill="#f4b6d8" stroke="#121211" stroke-width="3" />
-      <circle cx="147" cy="18" r="4" fill="#ffffff" opacity="0.7" />
-      <line x1="48" y1="136" x2="174" y2="66" stroke="#121211" stroke-width="2.5" stroke-linecap="round" />
-      <circle cx="180" cy="62" r="11" fill="#9ec5f8" stroke="#121211" stroke-width="3" />
-      <path d="M18 104C54 88 78 124 128 96" stroke="#121211" stroke-width="2" stroke-dasharray="5 5" />
-    </svg>
-  </div>
-
-  <div class="atelier-prop right-machine" id="propMachine" aria-hidden="true">
-    <svg width="268" height="205" viewBox="0 0 268 205" fill="none">
+  <!-- Sol alt: Vintage keten & ahşap tripod terzi mankeni -->
+  <div class="atelier-prop left-form" id="propForm" aria-hidden="true">
+    <svg width="175" height="285" viewBox="0 0 175 285" fill="none">
       <defs>
-        <linearGradient id="machBody" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f7f4ee" />
-          <stop offset="55%" stop-color="#e3dcd2" />
-          <stop offset="100%" stop-color="#c9bfb2" />
+        <linearGradient id="linenVintage" x1="0" y1="0" x2="1" y2="0.2">
+          <stop offset="0%" stop-color="#f7f1e6" />
+          <stop offset="55%" stop-color="#e3d5bf" />
+          <stop offset="100%" stop-color="#bfa98e" />
         </linearGradient>
-        <linearGradient id="machMetal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#eef1f4" />
-          <stop offset="50%" stop-color="#a8b0b8" />
-          <stop offset="100%" stop-color="#5d646b" />
+        <linearGradient id="woodVintage" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7c5638" />
+          <stop offset="50%" stop-color="#b0845e" />
+          <stop offset="100%" stop-color="#5d3f28" />
         </linearGradient>
       </defs>
-      <path d="M22 162H238C246 162 252 168 252 176V184C252 188 248 192 244 192H20C14 192 10 188 10 182V174C10 167 15 162 22 162Z" fill="url(#machBody)" stroke="#232220" stroke-width="2.4" />
-      <rect x="26" y="160" width="52" height="5" rx="2" fill="url(#machMetal)" />
-      <path d="M44 162V106C44 64 74 44 128 44H198C214 44 226 56 226 72V162H184V92C184 82 176 76 166 76H96V162H44Z" fill="url(#machBody)" stroke="#232220" stroke-width="2.4" stroke-linejoin="round" />
-      <path d="M56 154V104C56 72 78 56 122 56H192" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-      <rect x="164" y="16" width="26" height="28" rx="3" fill="#e8b8d0" stroke="#232220" stroke-width="2" />
-      <path d="M164 24H190M164 31H190M164 38H190" stroke="#c88aa9" stroke-width="1.4" />
-      <rect x="161" y="14" width="32" height="4" rx="2" fill="#4f4c46" />
-      <path d="M177 16L138 30L94 46L90 88" stroke="#c88aa9" stroke-width="1.5" stroke-dasharray="3 2" />
-      <circle cx="144" cy="112" r="10" fill="url(#machMetal)" stroke="#232220" stroke-width="1.8" />
-      <circle cx="144" cy="112" r="4" fill="#232220" />
-      <circle cx="205" cy="96" r="24" fill="url(#machMetal)" stroke="#232220" stroke-width="2.2" />
-      <circle cx="205" cy="96" r="14" fill="#dcd6cd" stroke="#232220" stroke-width="1.5" />
-      <circle cx="205" cy="96" r="4.5" fill="#232220" />
-      <rect x="64" y="76" width="22" height="42" rx="4" fill="#dcd6cd" stroke="#232220" stroke-width="1.8" />
-      <line x1="75" y1="118" x2="75" y2="156" stroke="#3c4044" stroke-width="2.6" />
-      <path d="M67 156H83" stroke="#232220" stroke-width="3" stroke-linecap="round" />
-      <rect x="92" y="118" width="12" height="6" rx="2" fill="#4f4c46" />
+      <!-- Finial (ahşap boyun topuzu) -->
+      <ellipse cx="87.5" cy="18" rx="6" ry="5" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.3" />
+      <rect x="82" y="23" width="11" height="10" rx="2" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.3" />
+      <ellipse cx="87.5" cy="36" rx="14" ry="5" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.3" />
+      <!-- Gövde -->
+      <path d="M52 52 C68 44 107 44 123 52 C132 58 134 70 128 84 C122 98 112 108 109 124 C107 136 113 150 118 164 C120 172 119 178 116 182 H59 C56 178 55 172 57 164 C62 150 68 136 66 124 C63 108 53 98 47 84 C41 70 43 58 52 52 Z" fill="url(#linenVintage)" stroke="#4f3d2e" stroke-width="1.6" stroke-linejoin="round" />
+      <!-- Prenses / pens çizgileri -->
+      <path d="M87.5 41V182" stroke="#6c5643" stroke-width="1" stroke-dasharray="3 3" />
+      <path d="M68 49 C74 82 70 116 74 182" stroke="#6c5643" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.8" />
+      <path d="M107 49 C101 82 105 116 101 182" stroke="#6c5643" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.8" />
+      <path d="M47 84 Q87.5 94 128 84" stroke="#6c5643" stroke-width="0.9" opacity="0.65" />
+      <path d="M66 126 Q87.5 131 109 126" stroke="#8a6c54" stroke-width="1.2" />
+      <!-- Ahşap gövde altı ve oymalı tripod ayak -->
+      <ellipse cx="87.5" cy="182" rx="28" ry="5" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.4" />
+      <rect x="84" y="186" width="7" height="58" rx="3" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.3" />
+      <circle cx="87.5" cy="204" r="6" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.2" />
+      <circle cx="87.5" cy="232" r="5" fill="url(#woodVintage)" stroke="#2f241c" stroke-width="1.2" />
+      <path d="M87.5 244 C72 248 60 258 56 272" stroke="url(#woodVintage)" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M87.5 244 C103 248 115 258 119 272" stroke="url(#woodVintage)" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M87.5 244 L87.5 275" stroke="url(#woodVintage)" stroke-width="6" stroke-linecap="round" />
+      <ellipse cx="87.5" cy="276" rx="44" ry="4.5" fill="#181715" opacity="0.16" />
     </svg>
   </div>
 
-  <!-- CANSIZ MANKEN YERİNE RENKLİ İPLİK MAKARALARI -->
-  <div class="atelier-prop right-threads" id="propThreads" aria-hidden="true">
-    <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
-      <!-- Pembe makara -->
-      <rect x="24" y="24" width="44" height="90" rx="5" fill="#f4b6d8" stroke="#121211" stroke-width="2.2" />
-      <path d="M24 38H68M24 50H68M24 62H68M24 74H68M24 86H68M24 98H68" stroke="#c86ea1" stroke-width="1.6" />
-      <rect x="18" y="16" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
-      <rect x="18" y="112" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
-      <path d="M46 122 C46 150 22 154 20 176" stroke="#c86ea1" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Sağ üst: Eskiz / mürekkep illüstrasyon dikiş makinesi -->
+  <div class="atelier-prop right-machine" id="propMachine" aria-hidden="true">
+    <svg width="265" height="205" viewBox="0 0 265 205" fill="none">
+      <!-- Makine gövdesi (ince siyah mürekkep çizim) -->
+      <path d="M22 154 H232 C239 154 244 159 244 166 V176 C244 182 238 186 232 186 H24 C16 186 12 181 12 174 V164 C12 158 16 154 22 154 Z" fill="#faf8f3" stroke="#181715" stroke-width="2.1" stroke-linejoin="round" />
+      <path d="M38 154 V104 C38 66 64 46 112 46 H198 C212 46 222 56 222 70 V154 H182 V92 C182 82 174 76 164 76 H94 V154 Z" fill="#faf8f3" stroke="#181715" stroke-width="2.1" stroke-linejoin="round" />
+      <!-- El çizimi gölge ve detay çizgileri -->
+      <path d="M46 146 V106 C46 76 68 58 108 56 H194" stroke="#181715" stroke-width="1" stroke-dasharray="14 4 3 4" opacity="0.7" />
+      <path d="M18 176 H236" stroke="#181715" stroke-width="1.1" opacity="0.6" />
+      <path d="M98 112 H164 V134 H98 Z" fill="none" stroke="#181715" stroke-width="1.3" />
+      <path d="M108 118 H152 M108 126 H140" stroke="#181715" stroke-width="1.2" />
+      <!-- Üst iplik pimi ve bobin -->
+      <rect x="156" y="20" width="24" height="26" rx="2" fill="#faf8f3" stroke="#181715" stroke-width="1.8" />
+      <path d="M156 27 H180 M156 34 H180 M156 41 H180" stroke="#181715" stroke-width="1" opacity="0.6" />
+      <path d="M168 20 L128 32 L88 46 L82 82" stroke="#181715" stroke-width="1.2" stroke-dasharray="3 2" />
+      <!-- Sağ yan el çarkı (volan) ve kadranlar -->
+      <circle cx="206" cy="96" r="22" fill="#faf8f3" stroke="#181715" stroke-width="2.1" />
+      <circle cx="206" cy="96" r="14" stroke="#181715" stroke-width="1.3" />
+      <circle cx="206" cy="96" r="4" fill="#181715" />
+      <circle cx="198" cy="134" r="9" fill="#faf8f3" stroke="#181715" stroke-width="1.6" />
+      <circle cx="144" cy="98" r="7" fill="#faf8f3" stroke="#181715" stroke-width="1.5" />
+      <!-- Baskı ayağı ve iğne -->
+      <rect x="64" y="76" width="18" height="36" rx="2" fill="#faf8f3" stroke="#181715" stroke-width="1.7" />
+      <line x1="73" y1="112" x2="73" y2="152" stroke="#181715" stroke-width="2" />
+      <path d="M64 152 H82" stroke="#181715" stroke-width="2.6" stroke-linecap="round" />
+    </svg>
+  </div>
 
-      <!-- Mavi makara -->
-      <rect x="90" y="42" width="44" height="86" rx="5" fill="#9ec5f8" stroke="#121211" stroke-width="2.2" />
-      <path d="M90 56H134M90 68H134M90 80H134M90 92H134M90 104H134M90 116H134" stroke="#4f82c4" stroke-width="1.6" />
-      <rect x="84" y="34" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
-      <rect x="84" y="126" width="56" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
-      <path d="M112 136 C118 158 148 152 156 174" stroke="#4f82c4" stroke-width="2.4" stroke-linecap="round" />
-
-      <!-- Sarı makara -->
-      <rect x="150" y="14" width="42" height="82" rx="5" fill="#f3dc6b" stroke="#121211" stroke-width="2.2" />
-      <path d="M150 28H192M150 40H192M150 52H192M150 64H192M150 76H192M150 88H192" stroke="#c2a424" stroke-width="1.6" />
-      <rect x="144" y="6" width="54" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
-      <rect x="144" y="94" width="54" height="10" rx="4" fill="#efe3d8" stroke="#121211" stroke-width="2.2" />
+  <!-- Sağ alt: İğneler batırılmış pofuduk pembe iğne yastığı (pincushion) -->
+  <div class="atelier-prop right-cushion" id="propCushion" aria-hidden="true">
+    <svg width="215" height="205" viewBox="0 0 215 205" fill="none">
+      <defs>
+        <radialGradient id="pinkPuff" cx="42%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#ffd9e6" />
+          <stop offset="55%" stop-color="#f79bb9" />
+          <stop offset="100%" stop-color="#e36d97" />
+        </radialGradient>
+        <linearGradient id="woodBase" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#a8764c" />
+          <stop offset="48%" stop-color="#d4a373" />
+          <stop offset="100%" stop-color="#8c5f3b" />
+        </linearGradient>
+      </defs>
+      <!-- Renkli toplu iğneler -->
+      <g stroke="#4f4c46" stroke-width="2" stroke-linecap="round">
+        <line x1="78" y1="104" x2="48" y2="48" />
+        <line x1="94" y1="96" x2="82" y2="28" />
+        <line x1="112" y1="92" x2="120" y2="24" />
+        <line x1="128" y1="98" x2="160" y2="42" />
+        <line x1="142" y1="114" x2="184" y2="78" />
+        <line x1="70" y1="116" x2="36" y2="94" />
+      </g>
+      <circle cx="48" cy="48" r="7" fill="#f3dc6b" stroke="#6c5a18" stroke-width="1.2" />
+      <circle cx="82" cy="28" r="7.5" fill="#9be5b8" stroke="#2c6b47" stroke-width="1.2" />
+      <circle cx="120" cy="24" r="7" fill="#e85d75" stroke="#7d2534" stroke-width="1.2" />
+      <circle cx="160" cy="42" r="7" fill="#70b5f9" stroke="#225387" stroke-width="1.2" />
+      <circle cx="184" cy="78" r="6.5" fill="#f4b6d8" stroke="#8a3f68" stroke-width="1.2" />
+      <circle cx="36" cy="94" r="6.5" fill="#d8e2dc" stroke="#4f4c46" stroke-width="1.2" />
+      <!-- Pofuduk pembe yastık gövdesi -->
+      <path d="M44 134 C42 96 74 78 108 78 C142 78 174 96 172 134 C172 152 152 162 108 162 C64 162 44 152 44 134 Z" fill="url(#pinkPuff)" stroke="#c2567d" stroke-width="1.5" />
+      <!-- Hafif kumaş dokusu / dikiş izi -->
+      <ellipse cx="108" cy="108" rx="18" ry="8" fill="#ffffff" opacity="0.22" />
+      <!-- Ahşap taban -->
+      <path d="M42 138 C42 152 68 162 108 162 C148 162 174 152 174 138 L170 160 C166 174 142 184 108 184 C74 184 50 174 46 160 Z" fill="url(#woodBase)" stroke="#6e4a2c" stroke-width="1.5" />
+      <ellipse cx="108" cy="186" rx="58" ry="7" fill="#181715" opacity="0.16" />
     </svg>
   </div>
 
@@ -653,7 +660,7 @@
     const PAGES = [
       {
         id: "cover", nav: "Cover", folio: "00 / 2CM", issue: "Folio 2026",
-        title: "Editorial\nBinder.", note: "Kapalıyken ve açıkken metal tokalar deliklerden geçer.",
+        title: "Editorial\nBinder.", note: "Kapalıyken ve açıkken metal tokalar net görünür ve deliklerden geçer.",
         bg: "#efe3d8", backBg: "#dfd0c2", accent: "#f4b6d8", isCover: true, plates: 2, images: []
       },
       {
@@ -689,9 +696,9 @@
     const aboutTail = document.getElementById("aboutTail");
     const atelierProps = [
       document.getElementById("propTape"),
-      document.getElementById("propPins"),
+      document.getElementById("propForm"),
       document.getElementById("propMachine"),
-      document.getElementById("propThreads")
+      document.getElementById("propCushion")
     ];
 
     const totalScrollable = Math.max(1, (PAGES.length - 1) * SCROLL_PER_PAGE);
