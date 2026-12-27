@@ -3,274 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Begüm İştar — Studio Monograph Archive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <title>Begüm — Fashion Design Binder Portfolio</title>
   <style>
     :root {
-      --desk: #22211f;
-      --paper: #f4f2ec;
-      --cobalt: #3f5d96;
-      --olive: #6b7454;
-      --vermilion: #d9381e;
-      --lime: #a7bd4c;
-      --rose: #f08ca3;
-      --ochre: #f2c94c;
-      --ink: #191918;
-      --rule: rgba(25, 25, 24, 0.22);
+      --bg: #f6f5f2;
+      --paper: #ffffff;
+      --ink: #141414;
+      --muted: #5f5f5a;
+      --line: #e4e2dc;
+      /* Genel portfolyo canlı-açık aksanları */
+      --accent-pink: #f8b4d9;
+      --accent-yellow: #f6e05e;
+      --accent-green: #86efac;
+      --accent-blue: #93c5fd;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--desk);
-      color: var(--ink);
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      padding-bottom: 72px;
-    }
-    .topbar {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-      padding: 14px 28px;
-      background: rgba(25, 25, 24, 0.92);
-      border-bottom: 1px solid rgba(244, 242, 236, 0.14);
-      color: var(--paper);
-      font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
-    }
-    .topbar nav { display: flex; flex-wrap: wrap; gap: 18px; }
-    .topbar a { color: var(--paper); text-decoration: none; }
-    .topbar a:hover { color: var(--ochre); }
 
-    .binder-sheet {
-      max-width: 1140px;
-      margin: 34px auto;
-      background: var(--paper);
-      border-radius: 6px;
-      display: flex;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .sheet-body { flex: 1; min-width: 0; }
-    .binder-spine {
-      width: 66px;
-      flex-shrink: 0;
-      background: linear-gradient(90deg, rgba(0,0,0,0.08), #e3dfd5 45%, rgba(0,0,0,0.14));
-      border-left: 1px solid var(--rule);
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(246, 245, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .dots span {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      margin-right: 3px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .dots .p { background: var(--accent-pink); }
+    .dots .y { background: var(--accent-yellow); }
+    .dots .g { background: var(--accent-green); }
+    .dots .b { background: var(--accent-blue); }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .pill:hover { transform: translateY(-1px); background: var(--accent-yellow); }
+    .pill.active { background: var(--ink); color: var(--paper); }
+
+    .stage {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    /* KAPALI BINDER KAPAĞI */
+    .binder-cover-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 72vh;
+      transition: opacity 0.35s ease;
+    }
+
+    .binder-cover {
+      position: relative;
+      width: min(680px, 94vw);
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(155deg, #ffffff 0%, #f1efe9 100%);
+      border: 1px solid var(--line);
+      border-radius: 6px 18px 18px 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+      padding: 48px 48px 40px 76px;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
+      justify-content: space-between;
+    }
+
+    /* Şeffaf PNG metal halka yuvası (kırılırsa çökmez) */
+    .binder-rings {
+      position: absolute;
+      left: -18px;
+      top: 10%;
+      bottom: 10%;
+      width: 56px;
+      display: flex;
       align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
-    .ring {
-      width: 42px; height: 15px; border-radius: 999px;
-      border: 3px solid #c8c8c8;
-      background: linear-gradient(180deg, #4b4b4b 0%, #f7f7f7 48%, #2e2e2e 100%);
-      transform: translateX(-12px);
+    .binder-rings img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .binder-rings.fallback::before {
+      content: "";
+      width: 14px;
+      height: 82%;
+      border-left: 3px dashed rgba(20, 20, 20, 0.22);
     }
 
-    .cover-sheet {
-      min-height: 540px;
-      padding: 46px 50px;
-      color: var(--paper);
-      background: linear-gradient(156deg, var(--cobalt) 0 46%, var(--olive) 46% 100%);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    .cover-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .cover-meta {
-      display: flex; justify-content: space-between; gap: 16px;
-      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 4px;
+      color: var(--ink);
+      font-weight: 500;
     }
-    .cover-pocket {
-      max-width: 640px; width: 100%; margin: 0 auto;
-      background: var(--paper); color: var(--ink);
-      border: 2px solid var(--ink);
-      box-shadow: 12px 12px 0 var(--vermilion);
-      padding: 34px;
-    }
-    .cover-kicker {
-      display: inline-block; padding: 5px 10px;
-      background: var(--ochre); font-size: 11px; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
-    }
+    .tag.pink { background: var(--accent-pink); }
+    .tag.yellow { background: var(--accent-yellow); }
+    .tag.green { background: var(--accent-green); }
+    .tag.blue { background: var(--accent-blue); }
+
     .cover-title {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 4.6rem);
-      line-height: 0.94; text-transform: uppercase;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 24px 0 14px;
+      font-weight: 600;
     }
+
     .cover-sub {
-      margin-top: 14px;
-      font-family: 'Playfair Display', serif;
-      font-size: 17px; line-height: 1.5;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 44ch;
+      margin: 0;
     }
-    .index-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .index-pills a {
-      text-decoration: none; color: var(--ink); background: var(--paper);
-      border: 1.5px solid var(--ink); padding: 8px 14px;
-      font-size: 12px; font-weight: 700; text-transform: uppercase;
-    }
-    .index-pills a:hover { background: var(--ochre); }
 
-    .sheet-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 16px 24px; border-bottom: 1px solid var(--rule);
+    .open-btn {
+      align-self: flex-start;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    /* AÇIK BINDER SPREAD GÖRÜNÜMÜ */
+    .spread-view {
+      display: none;
+    }
+    .spread-view.active {
+      display: block;
+    }
+
+    .spread-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .spread-header h1 {
+      margin: 6px 0 0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.025em;
+    }
+
+    .spread-meta {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 52ch;
+    }
+
+    /* Dış mekan koleksiyonu nötr/soğuk çerçevede kalır */
+    .spread-surface {
       background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
     }
-    .sheet-header h2 {
-      font-family: 'Anton', sans-serif; font-size: 24px; letter-spacing: 0.03em; text-transform: uppercase;
-    }
-    .sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; }
-    .pdf-link {
-      color: var(--ink); text-decoration: none; font-weight: 700;
-      padding: 7px 12px; border: 1.5px solid var(--ink); background: var(--ochre);
+    .spread-surface.outdoor-theme {
+      background: #eceff1;
+      border-color: #cfd6da;
     }
 
-    .grid { display: grid; }
-    .grid-6 { grid-template-columns: repeat(3, 1fr); }
-    .grid-8 { grid-template-columns: repeat(4, 1fr); }
-    .grid-16 { grid-template-columns: repeat(4, 1fr); }
-    .cell {
-      min-height: 158px; padding: 18px;
-      border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    .grid-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
     }
-    .cell-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
-    .cell-title { font-family: 'Anton', sans-serif; font-size: 22px; line-height: 1.02; text-transform: uppercase; }
-    .cell-note { font-size: 13px; line-height: 1.38; }
 
-    .b-cobalt { background: var(--cobalt); color: #fff; }
-    .b-olive { background: var(--olive); color: #fff; }
-    .b-vermilion { background: var(--vermilion); color: #fff; }
-    .b-lime { background: var(--lime); color: var(--ink); }
-    .b-rose { background: var(--rose); color: var(--ink); }
-    .b-ochre { background: var(--ochre); color: var(--ink); }
-
-    .foot-note {
-      max-width: 1140px; margin: 28px auto 0; padding: 0 12px;
-      color: #d6d2c8; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    .slot {
+      aspect-ratio: 3 / 4;
+      border: 1px dashed rgba(20, 20, 20, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      overflow: hidden;
+      position: relative;
     }
-    .foot-note a { color: var(--ochre); text-decoration: none; }
+    .slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slot-label {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 8px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
 
-    @media (max-width: 820px) {
-      .binder-sheet { margin: 18px 12px; }
-      .cover-sheet { padding: 30px 24px; min-height: auto; }
-      .grid-6, .grid-8, .grid-16 { grid-template-columns: repeat(2, 1fr); }
-      .binder-spine { width: 42px; }
-      .ring { width: 26px; transform: translateX(-8px); }
+    .spread-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .binder-cover { padding: 32px 24px 28px 46px; }
+      .spread-surface { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <strong>Begüm İştar — Monograph</strong>
-    <nav>
-      <a href="#cover">Kapak</a>
-      <a href="#beachwear">01 Beachwear</a>
-      <a href="#career">02 Career</a>
-      <a href="#couture">03 Couture</a>
-    </nav>
+    <div class="brand">
+      <span class="dots" aria-hidden="true">
+        <span class="p"></span><span class="y"></span><span class="g"></span><span class="b"></span>
+      </span>
+      <span>Begüm — Binder Index</span>
+    </div>
+    <nav class="nav-pills" id="navPills" aria-label="Koleksiyon sayfaları"></nav>
   </header>
 
-  <section id="cover" class="binder-sheet">
-    <div class="sheet-body cover-sheet">
-      <div class="cover-meta">
-        <span>Tactile Editorial Archive</span>
-        <span>İstanbul · 2026</span>
-      </div>
-      <div class="cover-pocket">
-        <div class="cover-kicker">Binder Edition 01</div>
-        <h1 class="cover-title">Portfolio<br>Binder</h1>
-        <p class="cover-sub">Beachwear, career wear ve couture disiplinlerini modüler grid yaprakları ile PDF lookbook bağlantılarına bağlayan dijital arşiv.</p>
-        <div class="index-pills">
-          <a href="#beachwear">6-Grid · Beachwear</a>
-          <a href="#career">8-Grid · Career</a>
-          <a href="#couture">16-Grid · Couture</a>
+  <main class="stage">
+    <section class="binder-cover-wrap" id="coverWrap">
+      <article class="binder-cover">
+        <div class="binder-rings" id="ringsBox">
+          <img
+            src="assets/binder-rings.png"
+            alt="Metal binder halkaları"
+            onerror="this.remove(); document.getElementById('ringsBox').classList.add('fallback');"
+          />
         </div>
-      </div>
-      <div class="cover-meta">
-        <span>6 / 8 / 16 Modular Grids</span>
-        <span>Direct PDF Access</span>
-      </div>
-    </div>
-    <div class="binder-spine"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
-  </section>
 
-  <section id="beachwear" class="binder-sheet">
-    <div class="sheet-body">
-      <div class="sheet-header">
-        <h2>01 — Beachwear Archive</h2>
-        <div class="sheet-actions">
-          <span>6-Division Grid</span>
-          <a class="pdf-link" href="#" target="_blank" rel="noopener">PDF Lookbook</a>
+        <div>
+          <div class="cover-tags">
+            <span class="tag pink">Editorial</span>
+            <span class="tag yellow">Lookbook</span>
+            <span class="tag green">Tech Pack</span>
+            <span class="tag blue">Archive</span>
+          </div>
+          <h1 class="cover-title">Fashion<br />Binder.</h1>
+          <p class="cover-sub">
+            Moda tasarımı koleksiyonları, teknik çizimler ve gelecek seriler için modüler sayfa arşivi.
+          </p>
         </div>
-      </div>
-      <div class="grid grid-6">
-        <div class="cell b-cobalt"><span class="cell-label">Sheet 01</span><div class="cell-title">Resort Edit</div><p class="cell-note">Silüet ve kesim özeti</p></div>
-        <div class="cell"><span class="cell-label">Plate A</span><div class="cell-title">Look 01–02</div><p class="cell-note">Teknik föy ve oran notu</p></div>
-        <div class="cell b-ochre"><span class="cell-label">Palette</span><div class="cell-title">Solar &amp; Cobalt</div><p class="cell-note">Kontrast blok çalışması</p></div>
-        <div class="cell"><span class="cell-label">Plate B</span><div class="cell-title">Look 03–04</div><p class="cell-note">Kumaş tuşesi ve astar</p></div>
-        <div class="cell b-rose"><span class="cell-label">Surface</span><div class="cell-title">Print Lab</div><p class="cell-note">Baskı tekrarı ve yerleşim</p></div>
-        <div class="cell b-olive"><span class="cell-label">Index</span><div class="cell-title">PDF Ref</div><p class="cell-note">Yüksek çözünürlük pafta</p></div>
-      </div>
-    </div>
-    <div class="binder-spine"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
-  </section>
 
-  <section id="career" class="binder-sheet">
-    <div class="sheet-body">
-      <div class="sheet-header">
-        <h2>02 — Career Wear</h2>
-        <div class="sheet-actions">
-          <span>8-Division Grid</span>
-          <a class="pdf-link" href="#" target="_blank" rel="noopener">PDF Lookbook</a>
+        <button class="open-btn" id="openBinderBtn" type="button">Binder’ı Aç →</button>
+      </article>
+    </section>
+
+    <section class="spread-view" id="spreadView" aria-live="polite">
+      <div class="spread-header">
+        <div>
+          <span class="tag" id="spreadBadge">01</span>
+          <h1 id="spreadTitle">Koleksiyon</h1>
         </div>
+        <p class="spread-meta" id="spreadMeta"></p>
       </div>
-      <div class="grid grid-8">
-        <div class="cell b-lime"><span class="cell-label">01</span><div class="cell-title">Tailoring</div><p class="cell-note">Omuz ve yaka dengesi</p></div>
-        <div class="cell"><span class="cell-label">02</span><div class="cell-title">Trousers</div><p class="cell-note">Bel ve pens formu</p></div>
-        <div class="cell"><span class="cell-label">03</span><div class="cell-title">Shirting</div><p class="cell-note">Pat ve manşet detayı</p></div>
-        <div class="cell b-vermilion"><span class="cell-label">04</span><div class="cell-title">Sharp</div><p class="cell-note">Vurgu rengi</p></div>
-        <div class="cell"><span class="cell-label">05</span><div class="cell-title">Outer</div><p class="cell-note">Yapısal katman</p></div>
-        <div class="cell b-olive"><span class="cell-label">06</span><div class="cell-title">Seam</div><p class="cell-note">Dikiş ve biye</p></div>
-        <div class="cell"><span class="cell-label">07</span><div class="cell-title">BOM</div><p class="cell-note">Aksesuar listesi</p></div>
-        <div class="cell b-cobalt"><span class="cell-label">08</span><div class="cell-title">PDF Ref</div><p class="cell-note">Tam sunum dosyası</p></div>
-      </div>
-    </div>
-    <div class="binder-spine"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
-  </section>
 
-  <section id="couture" class="binder-sheet">
-    <div class="sheet-body">
-      <div class="sheet-header">
-        <h2>03 — Couture &amp; Experimental</h2>
-        <div class="sheet-actions">
-          <span>16-Division Grid</span>
-          <a class="pdf-link" href="#" target="_blank" rel="noopener">PDF Lookbook</a>
-        </div>
+      <div class="spread-surface" id="spreadSurface">
+        <div class="grid-slots" id="gridSlots"></div>
       </div>
-      <div class="grid grid-16">
-        <div class="cell b-rose"><span class="cell-label">01</span><div class="cell-title">Draping</div></div>
-        <div class="cell"><span class="cell-label">02</span><div class="cell-title">Form</div></div>
-        <div class="cell b-lime"><span class="cell-label">03</span><div class="cell-title">Volume</div></div>
-        <div class="cell"><span class="cell-label">04</span><div class="cell-title">Line</div></div>
-        <div class="cell"><span class="cell-label">05</span><div class="cell-title">Pleat</div></div>
-        <div class="cell b-vermilion"><span class="cell-label">06</span><div class="cell-title">Edge</div></div>
-        <div class="cell b-cobalt"><span class="cell-label">07</span><div class="cell-title">Study</div></div>
-        <div class="cell"><span class="cell-label">08</span><div class="cell-title">Grain</div></div>
-        <div class="cell b-ochre"><span class="cell-label">09</span><div class="cell-title">Tone</div></div>
-        <div class="cell"><span class="cell-label">10</span><div class="cell-title">Crop</div></div>
-        <div class="cell b-olive"><span class="cell-label">11</span><div class="cell-title">Spec</div></div>
-        <div class="cell"><span class="cell-label">12</span><div class="cell-title">Arch</div></div>
-        <div class="cell b-lime"><span class="cell-label">13</span><div class="cell-title">Trim</div></div>
-        <div class="cell b-rose"><span class="cell-label">14</span><div class="cell-title">Draft</div></div>
-        <div class="cell"><span class="cell-label">15</span><div class="cell-title">Note</div></div>
-        <div class="cell b-vermilion"><span class="cell-label">16</span><div class="cell-title">PDF</div></div>
-      </div>
-    </div>
-    <div class="binder-spine"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
-  </section>
 
-  <footer class="foot-note">
-    <span>Begüm İştar — Fashion Design Archive</span>
-    <span><a href="#cover">Başa Dön</a></span>
-  </footer>
+      <div class="spread-footer">
+        <button class="pill" id="prevBtn" type="button">← Önceki Sayfa</button>
+        <button class="pill" id="backCoverBtn" type="button">Kapak</button>
+        <button class="pill" id="nextBtn" type="button">Sonraki Sayfa →</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COLLECTIONS = [
+      {
+        id: "outdoor",
+        badge: "01 · Outdoor",
+        title: "Camping & Trail-Running",
+        meta: "6-look silüet, CM ölçüler, Pantone ve aksesuar detayları — soğuk/nötr yüzeyde korunur.",
+        themeClass: "outdoor-theme",
+        slots: 6,
+        images: []
+      },
+      {
+        id: "beachwear",
+        badge: "02 · Beachwear",
+        title: "Beachwear Collection",
+        meta: "Moodboard, kumaş kartı ve kalıp/silüet spread slotları.",
+        themeClass: "",
+        slots: 4,
+        images: []
+      },
+      {
+        id: "careerwear",
+        badge: "03 · Career Wear",
+        title: "Career Wear Collection",
+        meta: "Teknik çizim ve lookbook yerleşimi için boş kutular.",
+        themeClass: "",
+        slots: 4,
+        images: []
+      },
+      {
+        id: "couture",
+        badge: "04 · Upcoming",
+        title: "Couture Collection",
+        meta: "Gelecek koleksiyon için ayrılmış modüler spread alanı.",
+        themeClass: "",
+        slots: 4,
+        images: []
+      }
+    ];
+
+    let activeIndex = 0;
+    let isOpen = false;
+
+    const navPills = document.getElementById("navPills");
+    const coverWrap = document.getElementById("coverWrap");
+    const spreadView = document.getElementById("spreadView");
+    const spreadBadge = document.getElementById("spreadBadge");
+    const spreadTitle = document.getElementById("spreadTitle");
+    const spreadMeta = document.getElementById("spreadMeta");
+    const spreadSurface = document.getElementById("spreadSurface");
+    const gridSlots = document.getElementById("gridSlots");
+
+    function renderNav() {
+      navPills.innerHTML = "";
+      const coverPill = document.createElement("button");
+      coverPill.type = "button";
+      coverPill.className = "pill" + (!isOpen ? " active" : "");
+      coverPill.textContent = "Kapak";
+      coverPill.onclick = () => { isOpen = false; syncView(); };
+      navPills.appendChild(coverPill);
+
+      COLLECTIONS.forEach((col, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (isOpen && i === activeIndex ? " active" : "");
+        btn.textContent = col.title.split(" ")[0];
+        btn.onclick = () => { activeIndex = i; isOpen = true; syncView(); };
+        navPills.appendChild(btn);
+      });
+    }
+
+    function renderSpread() {
+      const col = COLLECTIONS[activeIndex];
+      spreadBadge.textContent = col.badge;
+      spreadTitle.textContent = col.title;
+      spreadMeta.textContent = col.meta;
+      spreadSurface.className = "spread-surface " + (col.themeClass || "");
+
+      gridSlots.innerHTML = "";
+      for (let i = 0; i < col.slots; i++) {
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        const label = document.createElement("span");
+        label.className = "slot-label";
+        label.textContent = `Slot ${String(i + 1).padStart(2, "0")}`;
+        slot.appendChild(label);
+
+        const src = col.images[i];
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = `${col.title} spread ${i + 1}`;
+          slot.appendChild(img);
+        }
+        gridSlots.appendChild(slot);
+      }
+    }
+
+    function syncView() {
+      coverWrap.style.display = isOpen ? "none" : "flex";
+      spreadView.classList.toggle("active", isOpen);
+      if (isOpen) renderSpread();
+      renderNav();
+    }
+
+    document.getElementById("openBinderBtn").onclick = () => { isOpen = true; syncView(); };
+    document.getElementById("backCoverBtn").onclick = () => { isOpen = false; syncView(); };
+    document.getElementById("prevBtn").onclick = () => {
+      activeIndex = (activeIndex - 1 + COLLECTIONS.length) % COLLECTIONS.length;
+      renderSpread();
+      renderNav();
+    };
+    document.getElementById("nextBtn").onclick = () => {
+      activeIndex = (activeIndex + 1) % COLLECTIONS.length;
+      renderSpread();
+      renderNav();
+    };
+
+    syncView();
+  </script>
 </body>
 </html>
