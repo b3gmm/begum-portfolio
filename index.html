@@ -36,7 +36,7 @@
       body, a, button, .plate { cursor: none; }
     }
 
-    /* Mouse ucunda terzi makası */
+    /* Terzi makası imleç */
     .tailor-cursor {
       position: fixed;
       left: 0;
@@ -89,22 +89,39 @@
       z-index: 5;
     }
 
-    /* Sağdan-soldan kayan moda yan animasyonları */
-    .fashion-prop {
+    /* Couture -> About geçişinde sağdan ve soldan kayan karikatürize moda animasyonları */
+    .atelier-prop {
       position: fixed;
-      top: 50%;
       pointer-events: none;
-      z-index: 6;
-      opacity: 0.72;
-      will-change: transform;
+      z-index: 260;
+      opacity: calc(var(--atelier-p, 0) * 0.96);
+      transition: opacity 0.2s ease;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 12px 24px rgba(18, 18, 17, 0.16));
     }
-    .fashion-prop.left {
-      left: -120px;
-      transform: translateY(-50%) translateX(calc(var(--prop-p, 0) * 150px));
+
+    .atelier-prop.left-tape {
+      left: -240px;
+      top: 22%;
+      transform: translateX(calc(var(--atelier-p, 0) * 265px)) rotate(calc((1 - var(--atelier-p, 0)) * -10deg));
     }
-    .fashion-prop.right {
-      right: -120px;
-      transform: translateY(-50%) translateX(calc(var(--prop-p, 0) * -150px));
+
+    .atelier-prop.left-pins {
+      left: -220px;
+      bottom: 16%;
+      transform: translateX(calc(var(--atelier-p, 0) * 250px)) rotate(calc(var(--atelier-p, 0) * 6deg));
+    }
+
+    .atelier-prop.right-machine {
+      right: -280px;
+      top: 18%;
+      transform: translateX(calc(var(--atelier-p, 0) * -305px)) rotate(calc((1 - var(--atelier-p, 0)) * 8deg));
+    }
+
+    .atelier-prop.right-form {
+      right: -240px;
+      bottom: 12%;
+      transform: translateX(calc(var(--atelier-p, 0) * -275px)) translateY(calc((1 - var(--atelier-p, 0)) * 28px));
     }
 
     .chrome-top {
@@ -143,7 +160,6 @@
     .index-link:hover { opacity: 1; transform: translateY(-1px); }
     .index-link.active { opacity: 1; border-bottom-color: var(--ink); font-weight: 600; }
 
-    /* Açık binder için genişletilmiş merkez sahne */
     .binder-stage {
       position: relative;
       display: flex;
@@ -163,9 +179,21 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Kapak açılınca çift sayfa (spread) ortalanması için hafif kayma */
+    /* Açık binder (dosya) görünümünde çift sayfa merkezlemesi */
     .binder-spine-shell.is-spread {
       transform: translateX(calc(var(--spread-shift, 0.5) * 36%));
+    }
+
+    /* Dosya arka kartonu / cilt tablası */
+    .binder-spine-shell::before {
+      content: "";
+      position: absolute;
+      inset: -6px -10px;
+      border-radius: 8px 16px 16px 8px;
+      background: rgba(168, 152, 136, 0.32);
+      border: 1px solid rgba(18, 18, 17, 0.14);
+      transform: translateZ(-10px);
+      pointer-events: none;
     }
 
     .binder-spine-shell::after {
@@ -181,6 +209,64 @@
       z-index: -2;
     }
 
+    /* 3 METAL HALKA (kapalıyken sol omurgada, açılınca ortadaki dosya omurgasında) */
+    .binder-rings-3 {
+      position: absolute;
+      left: -34px;
+      top: 0;
+      bottom: 0;
+      width: 68px;
+      z-index: 520;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13% 0;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s ease;
+    }
+
+    .binder-spine-shell.is-spread .binder-rings-3 {
+      left: -36px;
+      width: 72px;
+    }
+
+    .metal-ring {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      filter: drop-shadow(0 4px 6px rgba(18, 18, 17, 0.26));
+    }
+
+    .metal-ring svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Sayfa delik/kelepçe izleri */
+    .punch-holes {
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16.5% 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+    .punch-holes i {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--desk-base);
+      border: 1.5px solid rgba(18, 18, 17, 0.35);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
     .cast-shadow {
       position: absolute;
       inset: 0;
@@ -189,31 +275,6 @@
       opacity: 0;
       pointer-events: none;
       z-index: 1;
-    }
-
-    .binder-rings {
-      position: absolute;
-      left: -24px;
-      top: 7%;
-      bottom: 7%;
-      width: 56px;
-      z-index: 500;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .binder-rings img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(3px 6px 10px rgba(0, 0, 0, 0.28));
-    }
-    .binder-rings.fallback::before {
-      content: "";
-      width: 10px;
-      height: 86%;
-      border-left: 2px dashed rgba(18, 18, 17, 0.35);
     }
 
     .sheet {
@@ -239,7 +300,6 @@
       overflow: hidden;
     }
 
-    /* Düz, yazısız arka yüz */
     .sheet-back {
       position: absolute;
       inset: 0;
@@ -287,7 +347,7 @@
 
     .sheet-inner {
       position: relative; z-index: 5; height: 100%;
-      padding: clamp(20px, 3.8%, 36px) clamp(20px, 3.8%, 36px) clamp(20px, 3.8%, 36px) clamp(34px, 6%, 56px);
+      padding: clamp(20px, 3.8%, 36px) clamp(20px, 3.8%, 36px) clamp(20px, 3.8%, 36px) clamp(38px, 6.4%, 60px);
       display: grid; grid-template-rows: auto 1fr auto; gap: 14px;
     }
 
@@ -353,17 +413,19 @@
 
     /* Couture sonrası boş Designer Bio / About alanı */
     .about-tail {
-      min-height: 82vh;
+      min-height: 92vh;
       display: grid;
       place-items: center;
-      padding: 64px 24px 110px;
-      background: linear-gradient(to bottom, transparent, rgba(231, 226, 216, 0.85));
+      padding: 72px 24px 120px;
+      background: linear-gradient(to bottom, transparent, rgba(231, 226, 216, 0.92));
+      position: relative;
+      z-index: 50;
     }
     .about-slot-card {
       width: min(860px, 92vw);
-      min-height: 360px;
+      min-height: 380px;
       border: 1px dashed rgba(18, 18, 17, 0.28);
-      background: rgba(239, 233, 220, 0.55);
+      background: rgba(239, 233, 220, 0.65);
       padding: 36px;
       display: flex;
       flex-direction: column;
@@ -379,7 +441,7 @@
     @media (max-width: 760px) {
       .binder-spine-shell { max-width: 84vw; }
       .binder-spine-shell.is-spread { transform: none; }
-      .fashion-prop { display: none; }
+      .atelier-prop { display: none; }
     }
   </style>
 </head>
@@ -392,19 +454,48 @@
     <path d="M13.5 23.5L32 11" stroke="#121211" stroke-width="2.2" stroke-linecap="round" />
   </svg>
 
-  <!-- Sağdan ve soldan kayan moda animasyonları -->
-  <div class="fashion-prop left" id="propLeft" aria-hidden="true">
-    <svg width="110" height="220" viewBox="0 0 110 220" fill="none">
-      <rect x="10" y="10" width="24" height="200" rx="2" fill="#f3dc6b" stroke="#121211" stroke-width="1.5" />
-      <path d="M10 40H22M10 80H26M10 120H22M10 160H26M10 200H22" stroke="#121211" stroke-width="1.4" />
-      <path d="M62 28C88 64 46 112 86 168" stroke="#121211" stroke-width="1.5" stroke-dasharray="4 4" />
+  <!-- Sağdan ve soldan çıkan karikatürize moda animasyonları (Couture -> About geçişinde görünür) -->
+  <div class="atelier-prop left-tape" id="propTape" aria-hidden="true">
+    <svg width="210" height="120" viewBox="0 0 210 120" fill="none">
+      <path d="M8 78C56 26 112 104 198 34" stroke="#121211" stroke-width="28" stroke-linecap="round" />
+      <path d="M8 78C56 26 112 104 198 34" stroke="#f3dc6b" stroke-width="24" stroke-linecap="round" />
+      <path d="M22 65V86M42 54V74M62 49V69M82 62V82M102 76V96M122 76V96M142 63V83M162 49V69M182 38V58" stroke="#121211" stroke-width="2" />
     </svg>
   </div>
-  <div class="fashion-prop right" id="propRight" aria-hidden="true">
-    <svg width="110" height="220" viewBox="0 0 110 220" fill="none">
-      <rect x="52" y="24" width="44" height="54" fill="#9ec5f8" stroke="#121211" stroke-width="1.5" />
-      <rect x="34" y="96" width="62" height="44" fill="#9be5b8" stroke="#121211" stroke-width="1.5" />
-      <circle cx="74" cy="182" r="20" fill="#f4b6d8" stroke="#121211" stroke-width="1.5" />
+
+  <div class="atelier-prop left-pins" id="propPins" aria-hidden="true">
+    <svg width="200" height="150" viewBox="0 0 200 150" fill="none">
+      <line x1="20" y1="120" x2="145" y2="28" stroke="#121211" stroke-width="3" stroke-linecap="round" />
+      <circle cx="152" cy="23" r="14" fill="#f4b6d8" stroke="#121211" stroke-width="3" />
+      <circle cx="147" cy="18" r="4" fill="#ffffff" opacity="0.7" />
+      <line x1="48" y1="136" x2="174" y2="66" stroke="#121211" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="180" cy="62" r="11" fill="#9ec5f8" stroke="#121211" stroke-width="3" />
+      <path d="M18 104C54 88 78 124 128 96" stroke="#121211" stroke-width="2" stroke-dasharray="5 5" />
+    </svg>
+  </div>
+
+  <div class="atelier-prop right-machine" id="propMachine" aria-hidden="true">
+    <svg width="240" height="190" viewBox="0 0 240 190" fill="none">
+      <!-- Karikatürize dikiş makinesi -->
+      <rect x="28" y="142" width="184" height="28" rx="10" fill="#efe3d8" stroke="#121211" stroke-width="3.5" />
+      <path d="M54 142V76C54 44 82 28 126 28H178C194 28 202 38 202 54V112H164V66H94V142" fill="#f4b6d8" stroke="#121211" stroke-width="3.5" stroke-linejoin="round" />
+      <circle cx="198" cy="116" r="24" fill="#9ec5f8" stroke="#121211" stroke-width="3.5" />
+      <circle cx="198" cy="116" r="7" fill="#121211" />
+      <rect x="120" y="66" width="22" height="32" rx="4" fill="#f3dc6b" stroke="#121211" stroke-width="3" />
+      <line x1="131" y1="98" x2="131" y2="142" stroke="#121211" stroke-width="3" />
+      <!-- İplik bobini -->
+      <rect x="156" y="4" width="32" height="24" rx="4" fill="#9be5b8" stroke="#121211" stroke-width="3" />
+    </svg>
+  </div>
+
+  <div class="atelier-prop right-form" id="propForm" aria-hidden="true">
+    <svg width="170" height="230" viewBox="0 0 170 230" fill="none">
+      <!-- Cansız terzi mankeni (dress form) -->
+      <rect x="74" y="10" width="22" height="16" rx="4" fill="#121211" />
+      <path d="M52 34C66 44 104 44 118 34C138 56 144 92 128 128C118 148 122 162 128 172H42C48 162 52 148 42 128C26 92 32 56 52 34Z" fill="#efe3d8" stroke="#121211" stroke-width="3.5" stroke-linejoin="round" />
+      <path d="M36 92H134" stroke="#121211" stroke-width="2" stroke-dasharray="6 5" />
+      <line x1="85" y1="172" x2="85" y2="216" stroke="#121211" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="85" cy="218" rx="34" ry="8" fill="#121211" />
     </svg>
   </div>
 
@@ -417,20 +508,38 @@
 
       <main class="binder-stage">
         <div class="binder-spine-shell" id="binderShell">
-          <div class="binder-rings" id="ringsBox">
-            <img
-              src="assets/binder-rings.png"
-              alt="Metal binder halkaları"
-              onerror="this.remove(); document.getElementById('ringsBox').classList.add('fallback');"
-            />
+          <!-- 3 metal dosya halkası -->
+          <div class="binder-rings-3" id="binderRings3" aria-hidden="true">
+            <div class="metal-ring">
+              <svg viewBox="0 0 72 54">
+                <path d="M12 10 C42 2, 62 14, 62 27 C62 40, 42 52, 12 44" fill="none" stroke="#cfd5da" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M12 10 C42 2, 62 14, 62 27" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                <rect x="4" y="21" width="18" height="12" rx="3" fill="#8e969e" stroke="#121211" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div class="metal-ring">
+              <svg viewBox="0 0 72 54">
+                <path d="M12 10 C42 2, 62 14, 62 27 C62 40, 42 52, 12 44" fill="none" stroke="#cfd5da" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M12 10 C42 2, 62 14, 62 27" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                <rect x="4" y="21" width="18" height="12" rx="3" fill="#8e969e" stroke="#121211" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div class="metal-ring">
+              <svg viewBox="0 0 72 54">
+                <path d="M12 10 C42 2, 62 14, 62 27 C62 40, 42 52, 12 44" fill="none" stroke="#cfd5da" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M12 10 C42 2, 62 14, 62 27" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                <rect x="4" y="21" width="18" height="12" rx="3" fill="#8e969e" stroke="#121211" stroke-width="1.8" />
+              </svg>
+            </div>
           </div>
+
           <div class="cast-shadow" id="castShadow"></div>
           <div id="sheetsContainer"></div>
         </div>
       </main>
 
       <footer class="chrome-bottom">
-        <span>Aşağı kaydır — solda açılan sayfa, sağda sıradaki koleksiyon</span>
+        <span>Aşağı kaydır — 3 halkalı dosyada sağdan sola açılır</span>
         <div class="progress-rule"><i id="progressFill"></i></div>
       </footer>
     </div>
@@ -451,7 +560,7 @@
     const PAGES = [
       {
         id: "cover", nav: "Cover", folio: "00 / 2CM", issue: "Folio 2026",
-        title: "Editorial\nBinder.", note: "Kapalı kapak. Açılınca sol yığına iner.",
+        title: "Editorial\nBinder.", note: "3 halkalı kapak. Açılınca halkalar ortada kalır.",
         bg: "#efe3d8", backBg: "#dfd0c2", accent: "#f4b6d8", isCover: true, plates: 2, images: []
       },
       {
@@ -483,8 +592,13 @@
     const indexStrip = document.getElementById("indexStrip");
     const progressFill = document.getElementById("progressFill");
     const castShadow = document.getElementById("castShadow");
-    const propLeft = document.getElementById("propLeft");
-    const propRight = document.getElementById("propRight");
+    const aboutTail = document.getElementById("aboutTail");
+    const atelierProps = [
+      document.getElementById("propTape"),
+      document.getElementById("propPins"),
+      document.getElementById("propMachine"),
+      document.getElementById("propForm")
+    ];
 
     const totalScrollable = Math.max(1, (PAGES.length - 1) * SCROLL_PER_PAGE);
     scrollTrack.style.height = `${totalScrollable + window.innerHeight}px`;
@@ -501,6 +615,12 @@
 
       const front = document.createElement("div");
       front.className = "sheet-front";
+
+      const holes = document.createElement("div");
+      holes.className = "punch-holes";
+      holes.innerHTML = "<i></i><i></i><i></i>";
+      front.appendChild(holes);
+
       const shade = document.createElement("div");
       shade.className = "crease-shade";
       front.appendChild(shade);
@@ -563,15 +683,23 @@
       const activeIdx = Math.min(PAGES.length - 1, Math.round(currentFloat));
       navEls.forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
 
-      // Kapak açılmaya başladıkça çift sayfa merkezlemesi
       const coverOpenRatio = clamp01(currentFloat);
       binderShell.classList.toggle("is-spread", coverOpenRatio > 0.05);
       binderShell.style.setProperty("--spread-shift", String(coverOpenRatio));
 
-      // Sağ/sol moda animasyonları
-      const propP = Math.sin(clamp01(y / totalScrollable) * Math.PI);
-      propLeft.style.setProperty("--prop-p", propP.toFixed(3));
-      propRight.style.setProperty("--prop-p", propP.toFixed(3));
+      // Couture sonrası About alanına yaklaşırken karikatürize moda objeleri sahneye girer
+      const tailTop = aboutTail.offsetTop;
+      const enterStart = tailTop - window.innerHeight * 1.15;
+      const exitEnd = tailTop + aboutTail.offsetHeight * 0.45;
+      let atelierP = 0;
+      if (y > enterStart) {
+        const inP = clamp01((y - enterStart) / (window.innerHeight * 0.55));
+        const outP = y > tailTop ? 1 - clamp01((y - tailTop) / (exitEnd - tailTop)) : 1;
+        atelierP = inP * outP;
+      }
+      atelierProps.forEach((el) => {
+        if (el) el.style.setProperty("--atelier-p", atelierP.toFixed(3));
+      });
 
       let peakShadow = 0;
 
@@ -580,9 +708,6 @@
         const t = isLast ? 0 : clamp01(currentFloat - i);
         const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        // Dinamik kitap/binder z-index istiflemesi:
-        // Sağ yığında: 0 en üstte, sonra 1, 2... (ters sıra)
-        // Sol yığında: çevrilen sayfa üstte kalır (index + 20)
         if (t > 0.52) {
           el.style.zIndex = String(20 + i);
         } else {
@@ -612,7 +737,6 @@
       castShadow.style.opacity = String((peakShadow * 0.88).toFixed(3));
     }
 
-    // Terzi makası imleç takibi
     const cursor = document.getElementById("tailorCursor");
     window.addEventListener("mousemove", (e) => {
       cursor.style.left = `${e.clientX}px`;
