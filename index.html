@@ -32,6 +32,30 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    @media (pointer: fine) {
+      body, a, button, .plate { cursor: none; }
+    }
+
+    /* Mouse ucunda terzi makası */
+    .tailor-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-6px, -6px);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+      transition: transform 0.08s linear;
+    }
+    .tailor-cursor.is-hover {
+      transform: translate(-6px, -6px) rotate(-18deg) scale(1.14);
+    }
+    @media (pointer: coarse) {
+      .tailor-cursor { display: none; }
+    }
+
     .scroll-track {
       position: relative;
       width: 100%;
@@ -65,9 +89,27 @@
       z-index: 5;
     }
 
+    /* Sağdan-soldan kayan moda yan animasyonları */
+    .fashion-prop {
+      position: fixed;
+      top: 50%;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.72;
+      will-change: transform;
+    }
+    .fashion-prop.left {
+      left: -120px;
+      transform: translateY(-50%) translateX(calc(var(--prop-p, 0) * 150px));
+    }
+    .fashion-prop.right {
+      right: -120px;
+      transform: translateY(-50%) translateX(calc(var(--prop-p, 0) * -150px));
+    }
+
     .chrome-top {
       position: relative;
-      z-index: 40;
+      z-index: 200;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -75,7 +117,7 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: rgba(231, 226, 216, 0.72);
+      background: rgba(231, 226, 216, 0.76);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--hairline);
     }
@@ -93,7 +135,6 @@
       font: inherit;
       letter-spacing: inherit;
       text-transform: inherit;
-      cursor: pointer;
       padding: 2px 0;
       border-bottom: 1.5px solid transparent;
       opacity: 0.6;
@@ -102,6 +143,7 @@
     .index-link:hover { opacity: 1; transform: translateY(-1px); }
     .index-link.active { opacity: 1; border-bottom-color: var(--ink); font-weight: 600; }
 
+    /* Açık binder için genişletilmiş merkez sahne */
     .binder-stage {
       position: relative;
       display: flex;
@@ -114,27 +156,31 @@
 
     .binder-spine-shell {
       position: relative;
-      height: min(77vh, 760px);
+      height: min(76vh, 740px);
       aspect-ratio: 210 / 297;
-      max-width: 88vw;
+      max-width: 44vw;
       transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Alt gölge: binder'ın masadaki ağırlığı */
+    /* Kapak açılınca çift sayfa (spread) ortalanması için hafif kayma */
+    .binder-spine-shell.is-spread {
+      transform: translateX(calc(var(--spread-shift, 0.5) * 36%));
+    }
+
     .binder-spine-shell::after {
       content: "";
       position: absolute;
-      left: 4%;
-      right: -3%;
+      left: -40%;
+      right: 0;
       bottom: -24px;
       height: 42px;
-      background: radial-gradient(ellipse at center, rgba(18, 18, 17, 0.30), transparent 72%);
+      background: radial-gradient(ellipse at center, rgba(18, 18, 17, 0.28), transparent 72%);
       filter: blur(10px);
       pointer-events: none;
       z-index: -2;
     }
 
-    /* Sayfa çevrilirken sağ/alt tarafta beliren düşen gölge */
     .cast-shadow {
       position: absolute;
       inset: 0;
@@ -143,7 +189,6 @@
       opacity: 0;
       pointer-events: none;
       z-index: 1;
-      transform: translateZ(-2px);
     }
 
     .binder-rings {
@@ -152,7 +197,7 @@
       top: 7%;
       bottom: 7%;
       width: 56px;
-      z-index: 140;
+      z-index: 500;
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -171,7 +216,6 @@
       border-left: 2px dashed rgba(18, 18, 17, 0.35);
     }
 
-    /* Tek yaprak konteyneri */
     .sheet {
       position: absolute;
       inset: 0;
@@ -180,12 +224,8 @@
       will-change: transform;
       --thickness: 2px;
     }
+    .sheet.is-cover { --thickness: 16px; }
 
-    .sheet.is-cover {
-      --thickness: 16px;
-    }
-
-    /* ÖN YÜZ (arkası gizli) */
     .sheet-front {
       position: absolute;
       inset: 0;
@@ -199,7 +239,7 @@
       overflow: hidden;
     }
 
-    /* ARKA YÜZ (tamamen düz, yazısız) */
+    /* Düz, yazısız arka yüz */
     .sheet-back {
       position: absolute;
       inset: 0;
@@ -213,231 +253,161 @@
       overflow: hidden;
     }
 
-    /* Boşluksuz kalın kapak sağ kenarı */
     .edge-right {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: var(--thickness);
-      height: 100%;
+      top: 0; right: 0;
+      width: var(--thickness); height: 100%;
       transform-origin: right center;
       transform: translateZ(calc(var(--thickness) / 2)) rotateY(90deg);
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          var(--cover-edge) 0px,
-          var(--cover-edge) 3px,
-          var(--cover-edge-dark) 3px,
-          var(--cover-edge-dark) 4px
-        );
-      border-radius: 0 2px 2px 0;
+      background: repeating-linear-gradient(to bottom, var(--cover-edge) 0px, var(--cover-edge) 3px, var(--cover-edge-dark) 3px, var(--cover-edge-dark) 4px);
     }
-
     .edge-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--thickness);
+      position: absolute; top: 0; left: 0; width: 100%; height: var(--thickness);
       transform-origin: top center;
       transform: translateZ(calc(var(--thickness) / 2)) rotateX(90deg);
       background: linear-gradient(to bottom, #dfd1c4, var(--cover-edge));
     }
-
     .edge-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: var(--thickness);
+      position: absolute; bottom: 0; left: 0; width: 100%; height: var(--thickness);
       transform-origin: bottom center;
       transform: translateZ(calc(var(--thickness) / 2)) rotateX(-90deg);
       background: linear-gradient(to top, var(--cover-edge-dark), var(--cover-edge));
     }
 
-    /* Kağıt dokusu (hem ön hem arka yüzde) */
-    .sheet-front::before,
-    .sheet-back::before {
+    .sheet-front::before, .sheet-back::before {
       content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      opacity: 0.2;
-      mix-blend-mode: multiply;
+      position: absolute; inset: 0; pointer-events: none; z-index: 20; opacity: 0.2; mix-blend-mode: multiply;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .crease-shade {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 25;
-      background: linear-gradient(
-        105deg,
-        rgba(0, 0, 0, 0.34) 0%,
-        rgba(0, 0, 0, 0.08) 22%,
-        transparent 56%,
-        rgba(255, 255, 255, 0.28) 94%,
-        rgba(0, 0, 0, 0.22) 100%
-      );
-      opacity: 0;
+      position: absolute; inset: 0; pointer-events: none; z-index: 25; opacity: 0;
+      background: linear-gradient(105deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.08) 22%, transparent 56%, rgba(255, 255, 255, 0.28) 94%, rgba(0, 0, 0, 0.22) 100%);
     }
 
     .sheet-inner {
-      position: relative;
-      z-index: 5;
-      height: 100%;
-      padding: clamp(22px, 4%, 40px) clamp(22px, 4%, 40px) clamp(22px, 4%, 40px) clamp(36px, 6.4%, 62px);
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 16px;
+      position: relative; z-index: 5; height: 100%;
+      padding: clamp(20px, 3.8%, 36px) clamp(20px, 3.8%, 36px) clamp(20px, 3.8%, 36px) clamp(34px, 6%, 56px);
+      display: grid; grid-template-rows: auto 1fr auto; gap: 14px;
     }
 
     .sheet-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+      border-bottom: 1px solid var(--hairline); padding-bottom: 9px;
     }
-
     .accent-bar { display: inline-flex; gap: 5px; }
-    .accent-bar i { width: 18px; height: 6px; display: block; border-radius: 1px; }
+    .accent-bar i { width: 16px; height: 5px; display: block; border-radius: 1px; }
     .accent-bar .pk { background: var(--pink); }
     .accent-bar .yl { background: var(--yellow); }
     .accent-bar .gn { background: var(--green); }
     .accent-bar .bl { background: var(--blue); }
 
     .hero-folio h1 {
-      margin: 10px 0 8px;
-      font-size: clamp(30px, 5vw, 58px);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      font-weight: 500;
+      margin: 8px 0 6px;
+      font-size: clamp(26px, 4vw, 48px);
+      line-height: 0.95; letter-spacing: -0.04em; font-weight: 500;
     }
-
-    .hero-folio p {
-      margin: 0;
-      max-width: 44ch;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
+    .hero-folio p { margin: 0; max-width: 40ch; font-size: 12px; line-height: 1.5; color: var(--muted); }
 
     .spread-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 14px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px;
     }
 
     .plate {
-      position: relative;
-      min-height: 124px;
-      border: 1px solid rgba(18, 18, 17, 0.22);
-      background: rgba(255, 255, 255, 0.42);
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      padding: 10px;
-      cursor: pointer;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease, border-color 0.25s ease;
+      position: relative; min-height: 108px;
+      border: 1px solid rgba(18, 18, 17, 0.22); background: rgba(255, 255, 255, 0.42);
+      overflow: hidden; display: flex; align-items: flex-end; padding: 9px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.25s ease;
     }
     .plate.is-empty::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.58) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      transform: translateX(-120%); transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
     }
-    .plate:hover {
-      transform: translateY(-5px) scale(1.015);
-      box-shadow: 0 14px 26px rgba(18, 18, 17, 0.16);
-      border-color: var(--ink);
-    }
+    .plate:hover { transform: translateY(-4px) scale(1.015); box-shadow: 0 12px 24px rgba(18, 18, 17, 0.16); border-color: var(--ink); }
     .plate.is-empty:hover::before { transform: translateX(120%); }
-
-    .plate img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
+    .plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .plate:hover img { transform: scale(1.06); }
-
     .plate span {
-      position: relative;
-      z-index: 2;
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 4px 7px;
-      border: 1px solid rgba(18, 18, 17, 0.2);
+      position: relative; z-index: 2; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.9); padding: 3px 6px; border: 1px solid rgba(18, 18, 17, 0.2);
       transition: transform 0.3s ease, background 0.25s ease;
     }
-    .plate:hover span {
-      transform: translateX(4px);
-      background: var(--plate-accent, var(--yellow));
-    }
+    .plate:hover span { transform: translateX(4px); background: var(--plate-accent, var(--yellow)); }
 
     .sheet-foot {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-top: 1px solid var(--hairline);
-      padding-top: 10px;
+      display: flex; justify-content: space-between;
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      border-top: 1px solid var(--hairline); padding-top: 9px;
     }
 
     .chrome-bottom {
-      position: relative;
-      z-index: 40;
+      position: relative; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 30px 18px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      background: rgba(231, 226, 216, 0.76); backdrop-filter: blur(8px); border-top: 1px solid var(--hairline);
+    }
+    .progress-rule { width: min(260px, 42vw); height: 3px; background: rgba(18, 18, 17, 0.14); position: relative; overflow: hidden; }
+    .progress-rule > i { position: absolute; inset: 0 auto 0 0; width: 0%; background: var(--ink); }
+
+    /* Couture sonrası boş Designer Bio / About alanı */
+    .about-tail {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      padding: 64px 24px 110px;
+      background: linear-gradient(to bottom, transparent, rgba(231, 226, 216, 0.85));
+    }
+    .about-slot-card {
+      width: min(860px, 92vw);
+      min-height: 360px;
+      border: 1px dashed rgba(18, 18, 17, 0.28);
+      background: rgba(239, 233, 220, 0.55);
+      padding: 36px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 30px 18px;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: rgba(231, 226, 216, 0.72);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--hairline);
+    }
+    .about-slot-card small {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+    }
+    .about-slot-card h2 {
+      margin: 12px 0; font-size: clamp(24px, 3.6vw, 40px); font-weight: 500; letter-spacing: -0.03em;
     }
 
-    .progress-rule {
-      width: min(260px, 42vw);
-      height: 3px;
-      background: rgba(18, 18, 17, 0.14);
-      position: relative;
-      overflow: hidden;
-    }
-    .progress-rule > i {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 0%;
-      background: var(--ink);
-    }
-
-    @media (max-width: 640px) {
-      .chrome-top, .chrome-bottom { padding: 12px 16px; }
-      .binder-rings { left: -14px; width: 34px; }
-      .sheet.is-cover { --thickness: 10px; }
+    @media (max-width: 760px) {
+      .binder-spine-shell { max-width: 84vw; }
+      .binder-spine-shell.is-spread { transform: none; }
+      .fashion-prop { display: none; }
     }
   </style>
 </head>
 <body>
+  <!-- Terzi makası imleç -->
+  <svg class="tailor-cursor" id="tailorCursor" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <circle cx="9" cy="10" r="5" stroke="#121211" stroke-width="2" fill="#f4b6d8" />
+    <circle cx="9" cy="26" r="5" stroke="#121211" stroke-width="2" fill="#f3dc6b" />
+    <path d="M13.5 12.5L32 25" stroke="#121211" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M13.5 23.5L32 11" stroke="#121211" stroke-width="2.2" stroke-linecap="round" />
+  </svg>
+
+  <!-- Sağdan ve soldan kayan moda animasyonları -->
+  <div class="fashion-prop left" id="propLeft" aria-hidden="true">
+    <svg width="110" height="220" viewBox="0 0 110 220" fill="none">
+      <rect x="10" y="10" width="24" height="200" rx="2" fill="#f3dc6b" stroke="#121211" stroke-width="1.5" />
+      <path d="M10 40H22M10 80H26M10 120H22M10 160H26M10 200H22" stroke="#121211" stroke-width="1.4" />
+      <path d="M62 28C88 64 46 112 86 168" stroke="#121211" stroke-width="1.5" stroke-dasharray="4 4" />
+    </svg>
+  </div>
+  <div class="fashion-prop right" id="propRight" aria-hidden="true">
+    <svg width="110" height="220" viewBox="0 0 110 220" fill="none">
+      <rect x="52" y="24" width="44" height="54" fill="#9ec5f8" stroke="#121211" stroke-width="1.5" />
+      <rect x="34" y="96" width="62" height="44" fill="#9be5b8" stroke="#121211" stroke-width="1.5" />
+      <circle cx="74" cy="182" r="20" fill="#f4b6d8" stroke="#121211" stroke-width="1.5" />
+    </svg>
+  </div>
+
   <div class="scroll-track" id="scrollTrack">
     <div class="viewport-stage">
       <header class="chrome-top">
@@ -460,92 +430,61 @@
       </main>
 
       <footer class="chrome-bottom">
-        <span>Aşağı kaydır — sağ alttan kıvrılarak açılır</span>
+        <span>Aşağı kaydır — solda açılan sayfa, sağda sıradaki koleksiyon</span>
         <div class="progress-rule"><i id="progressFill"></i></div>
       </footer>
     </div>
   </div>
 
+  <!-- Couture sonrası boş Designer Bio / About alanı -->
+  <section class="about-tail" id="aboutTail" aria-label="Designer Bio Slot">
+    <div class="about-slot-card">
+      <div>
+        <small>05 / Reserved — Designer Profile & Bio</small>
+        <h2>About / Bio Slot</h2>
+      </div>
+      <small>Bu alan şimdilik boş bırakıldı — ileride biyografi, eğitim ve iletişim eklenecek.</small>
+    </div>
+  </section>
+
   <script>
     const PAGES = [
       {
-        id: "cover",
-        nav: "Cover",
-        folio: "00 / 2CM",
-        issue: "Folio 2026",
-        title: "Editorial\nBinder.",
-        note: "Kalın kapak, sağ alttan kıvrılarak açılır; arka yüzü tamamen düz ve yazısızdır.",
-        bg: "#efe3d8",
-        backBg: "#dfd0c2",
-        accent: "#f4b6d8",
-        isCover: true,
-        plates: 2,
-        images: []
+        id: "cover", nav: "Cover", folio: "00 / 2CM", issue: "Folio 2026",
+        title: "Editorial\nBinder.", note: "Kapalı kapak. Açılınca sol yığına iner.",
+        bg: "#efe3d8", backBg: "#dfd0c2", accent: "#f4b6d8", isCover: true, plates: 2, images: []
       },
       {
-        id: "outdoor",
-        nav: "01 Outdoor",
-        folio: "01 / A4",
-        issue: "6-Look Tech Pack",
-        title: "Camping &\nTrail-Running",
-        note: "Soğuk taş-gri kağıt üzerinde CM ölçüler, Pantone ve aksesuar plakaları.",
-        bg: "#dfe4e6",
-        backBg: "#cfd6d9",
-        accent: "#9ec5f8",
-        isCover: false,
-        plates: 4,
-        images: []
+        id: "outdoor", nav: "01 Camping", folio: "01 / A4", issue: "6-Look Tech Pack",
+        title: "Camping &\nTrail-Running", note: "Soğuk taş-gri kağıt üzerinde CM ölçüler ve Pantone slotları.",
+        bg: "#dfe4e6", backBg: "#cfd6d9", accent: "#9ec5f8", isCover: false, plates: 4, images: []
       },
       {
-        id: "beachwear",
-        nav: "02 Beach",
-        folio: "02 / A4",
-        issue: "Resort Study",
-        title: "Beachwear\nArchive",
-        note: "Sıcak limon/krem yaprak — kumaş kartı ve silüet plakaları.",
-        bg: "#f7f0d4",
-        backBg: "#e9e0bf",
-        accent: "#f3dc6b",
-        isCover: false,
-        plates: 4,
-        images: []
+        id: "beachwear", nav: "02 Beach", folio: "02 / A4", issue: "Resort Study",
+        title: "Beachwear\nArchive", note: "Kumaş kartı ve silüet plakaları.",
+        bg: "#f7f0d4", backBg: "#e9e0bf", accent: "#f3dc6b", isCover: false, plates: 4, images: []
       },
       {
-        id: "careerwear",
-        nav: "03 Career",
-        folio: "03 / A4",
-        issue: "Tailoring",
-        title: "Career Wear\nSpread",
-        note: "Açık nane-krem yaprak — teknik çizim ve kalıp slotları.",
-        bg: "#e3f2e8",
-        backBg: "#d2e5d8",
-        accent: "#9be5b8",
-        isCover: false,
-        plates: 4,
-        images: []
+        id: "careerwear", nav: "03 Career", folio: "03 / A4", issue: "Tailoring",
+        title: "Career Wear\nSpread", note: "Teknik çizim ve kalıp slotları.",
+        bg: "#e3f2e8", backBg: "#d2e5d8", accent: "#9be5b8", isCover: false, plates: 4, images: []
       },
       {
-        id: "couture",
-        nav: "04 Couture",
-        folio: "04 / A4",
-        issue: "Upcoming Slot",
-        title: "Couture\nFuture Folio",
-        note: "Pembe-krem arşiv sayfası — yeni koleksiyon parçaları için hazır.",
-        bg: "#f8e4ef",
-        backBg: "#ebd3e0",
-        accent: "#f4b6d8",
-        isCover: false,
-        plates: 2,
-        images: []
+        id: "couture", nav: "04 Couture", folio: "04 / A4", issue: "Upcoming Slot",
+        title: "Couture\nFuture Folio", note: "Yeni koleksiyon parçaları için ayrılmış sayfa.",
+        bg: "#f8e4ef", backBg: "#ebd3e0", accent: "#f4b6d8", isCover: false, plates: 2, images: []
       }
     ];
 
-    const SCROLL_PER_PAGE = 820;
+    const SCROLL_PER_PAGE = 860;
     const scrollTrack = document.getElementById("scrollTrack");
     const sheetsContainer = document.getElementById("sheetsContainer");
+    const binderShell = document.getElementById("binderShell");
     const indexStrip = document.getElementById("indexStrip");
     const progressFill = document.getElementById("progressFill");
     const castShadow = document.getElementById("castShadow");
+    const propLeft = document.getElementById("propLeft");
+    const propRight = document.getElementById("propRight");
 
     const totalScrollable = Math.max(1, (PAGES.length - 1) * SCROLL_PER_PAGE);
     scrollTrack.style.height = `${totalScrollable + window.innerHeight}px`;
@@ -556,38 +495,27 @@
     PAGES.forEach((page, i) => {
       const sheet = document.createElement("article");
       sheet.className = "sheet" + (page.isCover ? " is-cover" : "");
-      sheet.style.zIndex = String(PAGES.length - i);
       sheet.style.setProperty("--sheet-bg", page.bg);
       sheet.style.setProperty("--sheet-back", page.backBg);
       sheet.style.setProperty("--plate-accent", page.accent);
 
       const front = document.createElement("div");
       front.className = "sheet-front";
-
       const shade = document.createElement("div");
       shade.className = "crease-shade";
       front.appendChild(shade);
 
       const inner = document.createElement("div");
       inner.className = "sheet-inner";
-
       const platesHtml = Array.from({ length: page.plates }, (_, p) => {
         const src = page.images[p];
-        const emptyCls = src ? "" : " is-empty";
-        return `
-          <div class="plate${emptyCls}">
-            ${src ? `<img src="${src}" alt="${page.nav} plate ${p + 1}" />` : ""}
-            <span>Plate ${String(p + 1).padStart(2, "0")}</span>
-          </div>
-        `;
+        return `<div class="plate${src ? "" : " is-empty"}">${src ? `<img src="${src}" alt="${page.nav} plate ${p + 1}" />` : ""}<span>Plate ${String(p + 1).padStart(2, "0")}</span></div>`;
       }).join("");
 
       inner.innerHTML = `
         <div class="sheet-meta">
           <span>${page.folio}</span>
-          <span class="accent-bar" aria-hidden="true">
-            <i class="pk"></i><i class="yl"></i><i class="gn"></i><i class="bl"></i>
-          </span>
+          <span class="accent-bar" aria-hidden="true"><i class="pk"></i><i class="yl"></i><i class="gn"></i><i class="bl"></i></span>
           <span>${page.issue}</span>
         </div>
         <div class="hero-folio">
@@ -595,21 +523,15 @@
           <p>${page.note}</p>
           <div class="spread-grid">${platesHtml}</div>
         </div>
-        <div class="sheet-foot">
-          <span>Begüm — Fashion Design</span>
-          <span>A4 210 × 297 MM</span>
-        </div>
+        <div class="sheet-foot"><span>Begüm — Fashion Design</span><span>A4 210 × 297 MM</span></div>
       `;
-
       front.appendChild(inner);
       sheet.appendChild(front);
 
-      /* Düz, yazısız arka yüz */
       const back = document.createElement("div");
       back.className = "sheet-back";
       sheet.appendChild(back);
 
-      /* Kalın kapak kenarları (boşluksuz) */
       if (page.isCover) {
         ["edge-right", "edge-top", "edge-bottom"].forEach((cls) => {
           const edge = document.createElement("div");
@@ -619,15 +541,13 @@
       }
 
       sheetsContainer.appendChild(sheet);
-      sheetEls.push({ el: sheet, shade, isCover: page.isCover });
+      sheetEls.push({ el: sheet, shade, isCover: page.isCover, index: i });
 
       const navBtn = document.createElement("button");
       navBtn.type = "button";
       navBtn.className = "index-link";
       navBtn.textContent = page.nav;
-      navBtn.onclick = () => {
-        window.scrollTo({ top: i * SCROLL_PER_PAGE, behavior: "smooth" });
-      };
+      navBtn.onclick = () => window.scrollTo({ top: i * SCROLL_PER_PAGE, behavior: "smooth" });
       indexStrip.appendChild(navBtn);
       navEls.push(navBtn);
     });
@@ -636,51 +556,75 @@
 
     function updatePages() {
       const y = window.scrollY;
-      const overall = clamp01(y / totalScrollable);
-      progressFill.style.width = `${overall * 100}%`;
+      const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressFill.style.width = `${clamp01(y / docMax) * 100}%`;
 
       const currentFloat = y / SCROLL_PER_PAGE;
       const activeIdx = Math.min(PAGES.length - 1, Math.round(currentFloat));
-
       navEls.forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
+
+      // Kapak açılmaya başladıkça çift sayfa merkezlemesi
+      const coverOpenRatio = clamp01(currentFloat);
+      binderShell.classList.toggle("is-spread", coverOpenRatio > 0.05);
+      binderShell.style.setProperty("--spread-shift", String(coverOpenRatio));
+
+      // Sağ/sol moda animasyonları
+      const propP = Math.sin(clamp01(y / totalScrollable) * Math.PI);
+      propLeft.style.setProperty("--prop-p", propP.toFixed(3));
+      propRight.style.setProperty("--prop-p", propP.toFixed(3));
 
       let peakShadow = 0;
 
-      sheetEls.forEach(({ el, shade, isCover }, i) => {
-        if (i === PAGES.length - 1) {
+      sheetEls.forEach(({ el, shade, isCover, index: i }) => {
+        const isLast = i === PAGES.length - 1;
+        const t = isLast ? 0 : clamp01(currentFloat - i);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+        // Dinamik kitap/binder z-index istiflemesi:
+        // Sağ yığında: 0 en üstte, sonra 1, 2... (ters sıra)
+        // Sol yığında: çevrilen sayfa üstte kalır (index + 20)
+        if (t > 0.52) {
+          el.style.zIndex = String(20 + i);
+        } else {
+          el.style.zIndex = String(15 - i);
+        }
+
+        if (isLast) {
           el.style.transform = "rotateY(0deg)";
           shade.style.opacity = "0";
           return;
         }
-        const t = clamp01(currentFloat - i);
-        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-        // Sağ alttan tutularak kıvrılma hissi: hafif X/Z eğimi + yukarı kalkma
         const arc = Math.sin(eased * Math.PI);
-        const angleY = eased * (isCover ? -160 : -168);
-        const liftX = isCover ? arc * -10 : arc * -18;
-        const peelTiltX = arc * 6.5;   // sağ alt köşenin öne doğru kıvrılma eğimi
-        const peelTwistZ = arc * -2.8; // kağıt burkulma hissi
-        const liftZ = arc * (isCover ? 40 : 28);
+        const angleY = eased * (isCover ? -176 : -178);
+        const peelTiltX = arc * 6.5;
+        const peelTwistZ = arc * -2.6;
+        const liftZ = arc * (isCover ? 38 : 26);
 
         el.style.transform =
-          `translateX(${liftX}px) translateZ(${liftZ}px) rotateX(${peelTiltX}deg) rotateZ(${peelTwistZ}deg) rotateY(${angleY}deg)`;
+          `translateZ(${liftZ}px) rotateX(${peelTiltX}deg) rotateZ(${peelTwistZ}deg) rotateY(${angleY}deg)`;
 
         const s = arc * 0.85;
         shade.style.opacity = String(s.toFixed(3));
         if (s > peakShadow) peakShadow = s;
       });
 
-      castShadow.style.opacity = String((peakShadow * 0.9).toFixed(3));
+      castShadow.style.opacity = String((peakShadow * 0.88).toFixed(3));
     }
+
+    // Terzi makası imleç takibi
+    const cursor = document.getElementById("tailorCursor");
+    window.addEventListener("mousemove", (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+      const overInteractive = e.target.closest("button, .plate, .index-link");
+      cursor.classList.toggle("is-hover", Boolean(overInteractive));
+    }, { passive: true });
 
     let ticking = false;
     window.addEventListener("scroll", () => {
       if (!ticking) {
-        requestAnimationFrame(() => {
-          updatePages();
-          ticking = false;
-        });
+        requestAnimationFrame(() => { updatePages(); ticking = false; });
         ticking = true;
       }
     }, { passive: true });
