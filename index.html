@@ -6,16 +6,18 @@
   <title>Begüm — Editorial Binder Archive</title>
   <style>
     :root {
-      --desk: #191918;
-      --paper: #efe9dc;
-      --paper-edge: #dfd6c3;
+      --desk-base: #e7e2d8;
+      --grid-line: rgba(20, 20, 19, 0.065);
       --ink: #121211;
-      --muted: #5a5751;
+      --muted: #4f4c46;
       --hairline: rgba(18, 18, 17, 0.16);
       --pink: #f4b6d8;
       --yellow: #f3dc6b;
       --green: #9be5b8;
       --blue: #9ec5f8;
+      --cover-face: #efe3d8;
+      --cover-edge: #cbb8a8;
+      --cover-edge-dark: #9c8878;
     }
 
     * { box-sizing: border-box; }
@@ -23,18 +25,18 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--desk);
+      background: var(--desk-base);
       color: var(--ink);
       font-family: "Helvetica Neue", Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Scroll yüksekliği: yaprak sayısına göre JS ile ayarlanır */
     .scroll-track {
       position: relative;
       width: 100%;
     }
 
+    /* Düz renk yerine bütünlüklü stüdyo/dergi zemini */
     .viewport-stage {
       position: sticky;
       top: 0;
@@ -44,27 +46,51 @@
       display: grid;
       grid-template-rows: auto 1fr auto;
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 252, 245, 0.06), transparent 65%),
-        var(--desk);
+        radial-gradient(circle at 16% 22%, rgba(244, 182, 216, 0.34), transparent 42%),
+        radial-gradient(circle at 84% 18%, rgba(158, 197, 248, 0.32), transparent 44%),
+        radial-gradient(circle at 78% 84%, rgba(243, 220, 107, 0.30), transparent 45%),
+        radial-gradient(circle at 22% 82%, rgba(155, 229, 184, 0.28), transparent 45%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--desk-base);
+      background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        64px 64px,
+        64px 64px,
+        100% 100%;
     }
 
-    /* Minimal editoryal üst şerit (buton yerine ince indeks) */
+    /* Köşe kroki/baskı çizgileri (bütünlük hissi) */
+    .viewport-stage::before {
+      content: "";
+      position: fixed;
+      inset: 18px;
+      border: 1px solid rgba(18, 18, 17, 0.08);
+      pointer-events: none;
+      z-index: 5;
+    }
+
     .chrome-top {
+      position: relative;
+      z-index: 40;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 28px;
-      color: rgba(239, 233, 220, 0.78);
+      padding: 15px 30px;
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      border-bottom: 1px solid rgba(239, 233, 220, 0.1);
-      z-index: 40;
+      background: rgba(231, 226, 216, 0.72);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
     }
 
     .index-strip {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -76,42 +102,54 @@
       letter-spacing: inherit;
       text-transform: inherit;
       cursor: pointer;
-      padding: 0 0 2px;
-      border-bottom: 1px solid transparent;
-      opacity: 0.65;
+      padding: 2px 0;
+      border-bottom: 1.5px solid transparent;
+      opacity: 0.6;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .index-link.active {
-      opacity: 1;
-      border-bottom-color: var(--yellow);
-    }
+    .index-link:hover { opacity: 1; transform: translateY(-1px); }
+    .index-link.active { opacity: 1; border-bottom-color: var(--ink); font-weight: 600; }
 
-    /* A4 Binder sahnesi */
+    /* Ortalanmış A4 Binder sahnesi */
     .binder-stage {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      perspective: 2400px;
+      perspective: 2600px;
+      z-index: 10;
     }
 
     .binder-spine-shell {
       position: relative;
-      /* A4 oranı: 210 / 297 */
-      height: min(78vh, 780px);
+      height: min(77vh, 760px);
       aspect-ratio: 210 / 297;
-      max-width: 90vw;
+      max-width: 88vw;
       transform-style: preserve-3d;
     }
 
-    /* Şeffaf PNG metal halka katmanı (sol omurga) */
+    /* Masa üzerinde binder'ın yaydığı yumuşak derinlik gölgesi */
+    .binder-spine-shell::after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: -4%;
+      bottom: -26px;
+      height: 44px;
+      background: radial-gradient(ellipse at center, rgba(18, 18, 17, 0.28), transparent 72%);
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
     .binder-rings {
       position: absolute;
-      left: -22px;
+      left: -24px;
       top: 7%;
       bottom: 7%;
-      width: 54px;
-      z-index: 100;
+      width: 56px;
+      z-index: 140;
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -121,90 +159,148 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(3px 6px 10px rgba(0, 0, 0, 0.28));
     }
     .binder-rings.fallback::before {
       content: "";
       width: 10px;
       height: 86%;
-      border-left: 2px dashed rgba(239, 233, 220, 0.32);
+      border-left: 2px dashed rgba(18, 18, 17, 0.35);
     }
 
-    /* Tek bir A4 yaprak */
+    /* Yaprak / Kapak ortak yapısı */
     .sheet {
       position: absolute;
       inset: 0;
-      background: var(--paper);
-      border-radius: 2px 10px 10px 2px;
+      border-radius: 3px 12px 12px 3px;
       transform-origin: left center;
       transform-style: preserve-3d;
-      box-shadow:
-        -6px 0 18px rgba(0, 0, 0, 0.25),
-        18px 26px 54px rgba(0, 0, 0, 0.42);
-      overflow: hidden;
       will-change: transform;
     }
 
-    .sheet.outdoor-sheet {
-      background: #dfe4e6;
+    /* 2 CM KALINLIĞINDA CİLT KAPAĞI */
+    .sheet.is-cover {
+      --board-depth: 18px;
+      transform-style: preserve-3d;
     }
 
-    /* Kağıt dokusu (SVG noise overlay) */
-    .sheet::before {
+    .sheet.is-cover .board-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.42), transparent 52%),
+        var(--cover-face);
+      border-radius: 3px 12px 12px 3px;
+      border: 1px solid rgba(18, 18, 17, 0.16);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+        14px 20px 38px rgba(18, 18, 17, 0.22);
+      overflow: hidden;
+      transform: translateZ(calc(var(--board-depth) / 2));
+    }
+
+    /* Kalın sağ kenar (2 cm cilt kalınlığı) */
+    .sheet.is-cover .board-edge-right {
+      position: absolute;
+      top: 2px;
+      right: calc(var(--board-depth) * -0.5);
+      width: var(--board-depth);
+      height: calc(100% - 4px);
+      transform-origin: left center;
+      transform: rotateY(90deg);
+      border-radius: 0 6px 6px 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          var(--cover-edge) 0px,
+          var(--cover-edge) 3px,
+          var(--cover-edge-dark) 3px,
+          var(--cover-edge-dark) 4px
+        );
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Kalın alt kenar */
+    .sheet.is-cover .board-edge-bottom {
+      position: absolute;
+      left: 4px;
+      right: 2px;
+      bottom: calc(var(--board-depth) * -0.5);
+      height: var(--board-depth);
+      transform-origin: top center;
+      transform: rotateX(-90deg);
+      background: linear-gradient(to bottom, var(--cover-edge), var(--cover-edge-dark));
+    }
+
+    /* Kalın üst kenar */
+    .sheet.is-cover .board-edge-top {
+      position: absolute;
+      left: 4px;
+      right: 2px;
+      top: calc(var(--board-depth) * -0.5);
+      height: var(--board-depth);
+      transform-origin: bottom center;
+      transform: rotateX(90deg);
+      background: linear-gradient(to top, var(--cover-edge), #dfd1c4);
+    }
+
+    /* İç sayfa kağıtları (renkli dokulu A4) */
+    .sheet:not(.is-cover) .board-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--sheet-bg, #f6efe3);
+      border-radius: 2px 10px 10px 2px;
+      border: 1px solid rgba(18, 18, 17, 0.13);
+      box-shadow:
+        -4px 0 12px rgba(0, 0, 0, 0.08),
+        10px 14px 28px rgba(18, 18, 17, 0.14);
+      overflow: hidden;
+    }
+
+    /* Kağıt dokusu */
+    .board-face::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 20;
-      opacity: 0.22;
+      opacity: 0.2;
       mix-blend-mode: multiply;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Sağdan sola çevrilirken oluşan kıvrım gölgesi */
-    .sheet .crease-shade {
+    .crease-shade {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 25;
       background: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 0.28) 0%,
-        rgba(0, 0, 0, 0.06) 14%,
-        transparent 45%,
-        rgba(255, 255, 255, 0.22) 96%,
-        rgba(0, 0, 0, 0.18) 100%
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.08) 18%,
+        transparent 52%,
+        rgba(255, 255, 255, 0.24) 96%,
+        rgba(0, 0, 0, 0.2) 100%
       );
       opacity: 0;
-      transition: opacity 0.06s linear;
-    }
-
-    /* Sayfa kalınlığı (sağ kenar) */
-    .sheet::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      right: 0;
-      bottom: 4px;
-      width: 6px;
-      background: linear-gradient(to left, var(--paper-edge), transparent);
-      pointer-events: none;
     }
 
     .sheet-inner {
       position: relative;
       z-index: 5;
       height: 100%;
-      padding: clamp(24px, 4.2%, 44px) clamp(24px, 4.2%, 44px) clamp(24px, 4.2%, 44px) clamp(36px, 6.5%, 64px);
+      padding: clamp(22px, 4%, 40px) clamp(22px, 4%, 40px) clamp(22px, 4%, 40px) clamp(36px, 6.4%, 62px);
       display: grid;
       grid-template-rows: auto 1fr auto;
-      gap: 18px;
+      gap: 16px;
     }
 
     .sheet-meta {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       font-size: 10px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -215,316 +311,96 @@
 
     .accent-bar {
       display: inline-flex;
-      gap: 6px;
-      align-items: center;
+      gap: 5px;
     }
-    .accent-bar i {
-      display: inline-block;
-      width: 18px;
-      height: 5px;
-    }
+    .accent-bar i { width: 18px; height: 6px; display: block; border-radius: 1px; }
     .accent-bar .pk { background: var(--pink); }
     .accent-bar .yl { background: var(--yellow); }
     .accent-bar .gn { background: var(--green); }
     .accent-bar .bl { background: var(--blue); }
 
     .hero-folio h1 {
-      margin: 14px 0 10px;
-      font-size: clamp(32px, 5.2vw, 62px);
-      line-height: 0.94;
+      margin: 10px 0 8px;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 0.95;
       letter-spacing: -0.04em;
       font-weight: 500;
+      transition: letter-spacing 0.3s ease;
     }
+    .sheet:hover .hero-folio h1 { letter-spacing: -0.025em; }
 
     .hero-folio p {
       margin: 0;
-      max-width: 42ch;
-      font-size: 13px;
-      line-height: 1.6;
+      max-width: 44ch;
+      font-size: 12.5px;
+      line-height: 1.55;
       color: var(--muted);
     }
 
+    /* Animasyonlu boş koleksiyon plakaları */
     .spread-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      align-content: stretch;
+      margin-top: 14px;
     }
 
     .plate {
       position: relative;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.34);
+      min-height: 124px;
+      border: 1px solid rgba(18, 18, 17, 0.22);
+      background: rgba(255, 255, 255, 0.42);
       overflow: hidden;
       display: flex;
       align-items: flex-end;
       padding: 10px;
+      cursor: pointer;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
     }
+
+    /* Boş slot tarama ışığı */
+    .plate.is-empty::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 75%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .plate:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 14px 26px rgba(18, 18, 17, 0.16);
+      border-color: var(--ink);
+    }
+    .plate.is-empty:hover::before {
+      transform: translateX(120%);
+    }
+
     .plate img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .plate:hover img { transform: scale(1.06); }
+
     .plate span {
       position: relative;
       z-index: 2;
       font-size: 9px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: var(--paper);
-      padding: 3px 6px;
-      border: 1px solid var(--hairline);
-    }
-
-    .sheet-foot {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-top: 1px solid var(--hairline);
-      padding-top: 10px;
-    }
-
-    .chrome-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 28px 18px;
-      color: rgba(239, 233, 220, 0.58);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .progress-rule {
-      width: min(260px, 42vw);
-      height: 2px;
-      background: rgba(239, 233, 220, 0.16);
-      position: relative;
-      overflow: hidden;
-    }
-    .progress-rule > i {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 0%;
-      background: var(--pink);
-    }
-
-    @media (max-width: 640px) {
-      .chrome-top, .chrome-bottom { padding: 12px 16px; }
-      .binder-rings { left: -14px; width: 34px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="scroll-track" id="scrollTrack">
-    <div class="viewport-stage">
-      <header class="chrome-top">
-        <span>Begüm — Binder 01</span>
-        <nav class="index-strip" id="indexStrip" aria-label="Yaprak indeksi"></nav>
-      </header>
-
-      <main class="binder-stage">
-        <div class="binder-spine-shell" id="binderShell">
-          <div class="binder-rings" id="ringsBox">
-            <img
-              src="assets/binder-rings.png"
-              alt="Metal binder halkaları"
-              onerror="this.remove(); document.getElementById('ringsBox').classList.add('fallback');"
-            />
-          </div>
-          <div id="sheetsContainer"></div>
-        </div>
-      </main>
-
-      <footer class="chrome-bottom">
-        <span>Aşağı kaydır — sağdan sola açılır</span>
-        <div class="progress-rule"><i id="progressFill"></i></div>
-      </footer>
-    </div>
-  </div>
-
-  <script>
-    const PAGES = [
-      {
-        id: "cover",
-        nav: "Cover",
-        folio: "00 / A4",
-        issue: "Issue 2026",
-        title: "Editorial\nBinder.",
-        note: "Kapalı kapak. Aşağı kaydırdıkça yapraklar sağdan sola doğru doğal bir el hareketiyle açılır.",
-        outdoor: false,
-        plates: 2,
-        images: []
-      },
-      {
-        id: "outdoor",
-        nav: "01 Outdoor",
-        folio: "01 / A4",
-        issue: "6-Look Tech Pack",
-        title: "Camping &\nTrail-Running",
-        note: "Soğuk/nötr kağıt üzerinde CM ölçüler, Pantone ve aksesuar plakaları.",
-        outdoor: true,
-        plates: 4,
-        images: []
-      },
-      {
-        id: "beachwear",
-        nav: "02 Beach",
-        folio: "02 / A4",
-        issue: "Resort Study",
-        title: "Beachwear\nArchive",
-        note: "Kumaş kartı, silüet etütleri ve boş slotlar.",
-        outdoor: false,
-        plates: 4,
-        images: []
-      },
-      {
-        id: "careerwear",
-        nav: "03 Career",
-        folio: "03 / A4",
-        issue: "Tailoring",
-        title: "Career Wear\nSpread",
-        note: "Teknik çizim ve proporsiyon plakaları için ayrılmış alan.",
-        outdoor: false,
-        plates: 4,
-        images: []
-      },
-      {
-        id: "couture",
-        nav: "04 Couture",
-        folio: "04 / A4",
-        issue: "Upcoming Slot",
-        title: "Couture\nFuture Folio",
-        note: "Yeni koleksiyon eklendiğinde otomatik dolacak modüler sayfa.",
-        outdoor: false,
-        plates: 2,
-        images: []
-      }
-    ];
-
-    const SCROLL_PER_PAGE = 780; // px
-    const scrollTrack = document.getElementById("scrollTrack");
-    const sheetsContainer = document.getElementById("sheetsContainer");
-    const indexStrip = document.getElementById("indexStrip");
-    const progressFill = document.getElementById("progressFill");
-
-    // Sayfa sayısına göre sanal scroll yüksekliği
-    const totalScrollable = Math.max(1, (PAGES.length - 1) * SCROLL_PER_PAGE);
-    scrollTrack.style.height = `${totalScrollable + window.innerHeight}px`;
-
-    const sheetEls = [];
-    const navEls = [];
-
-    PAGES.forEach((page, i) => {
-      const sheet = document.createElement("article");
-      sheet.className = "sheet" + (page.outdoor ? " outdoor-sheet" : "");
-      sheet.style.zIndex = String(PAGES.length - i);
-
-      const shade = document.createElement("div");
-      shade.className = "crease-shade";
-      sheet.appendChild(shade);
-
-      const inner = document.createElement("div");
-      inner.className = "sheet-inner";
-
-      inner.innerHTML = `
-        <div class="sheet-meta">
-          <span>${page.folio}</span>
-          <span class="accent-bar" aria-hidden="true">
-            <i class="pk"></i><i class="yl"></i><i class="gn"></i><i class="bl"></i>
-          </span>
-          <span>${page.issue}</span>
-        </div>
-        <div class="hero-folio">
-          <h1>${page.title.replace("\n", "<br />")}</h1>
-          <p>${page.note}</p>
-          <div class="spread-grid" style="margin-top:16px;">
-            ${Array.from({ length: page.plates }, (_, p) => {
-              const src = page.images[p];
-              return `
-                <div class="plate">
-                  ${src ? `<img src="${src}" alt="${page.nav} plate ${p + 1}" />` : ""}
-                  <span>Plate ${String(p + 1).padStart(2, "0")}</span>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-        <div class="sheet-foot">
-          <span>Begüm — Fashion Design</span>
-          <span>A4 210 × 297 MM</span>
-        </div>
-      `;
-
-      sheet.appendChild(inner);
-      sheetsContainer.appendChild(sheet);
-      sheetEls.push({ el: sheet, shade });
-
-      const navBtn = document.createElement("button");
-      navBtn.type = "button";
-      navBtn.className = "index-link";
-      navBtn.textContent = page.nav;
-      navBtn.onclick = () => {
-        window.scrollTo({ top: i * SCROLL_PER_PAGE, behavior: "smooth" });
-      };
-      indexStrip.appendChild(navBtn);
-      navEls.push(navBtn);
-    });
-
-    function clamp01(v) {
-      return Math.max(0, Math.min(1, v));
-    }
-
-    function updatePages() {
-      const y = window.scrollY;
-      const overall = clamp01(y / totalScrollable);
-      progressFill.style.width = `${overall * 100}%`;
-
-      const currentFloat = y / SCROLL_PER_PAGE;
-      const activeIdx = Math.min(PAGES.length - 1, Math.round(currentFloat));
-
-      navEls.forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
-
-      sheetEls.forEach(({ el, shade }, i) => {
-        if (i === PAGES.length - 1) {
-          // Son yaprak altta sabit kalır
-          el.style.transform = "rotateY(0deg) translateX(0px)";
-          shade.style.opacity = "0";
-          return;
-        }
-
-        // 0 -> kapalı, 1 -> sağdan sola tamamen çevrilmiş
-        const t = clamp01(currentFloat - i);
-        // Doğal el ivmesi (ease-in-out)
-        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-
-        const angle = -eased * 168; // sol omurgadan sola katlanma
-        const shiftX = -eased * 28;
-        el.style.transform = `rotateY(${angle}deg) translateX(${shiftX}px)`;
-
-        // Çevrilme ortasında kıvrım gölgesi belirginleşir
-        const midShade = Math.sin(eased * Math.PI);
-        shade.style.opacity = String((midShade * 0.85).toFixed(3));
-      });
-    }
-
-    let ticking = false;
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          updatePages();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    updatePages();
-  </script>
-</body>
-</html>
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px
