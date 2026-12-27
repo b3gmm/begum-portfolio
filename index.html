@@ -169,68 +169,134 @@
       content: "";
       position: absolute;
       inset: -8px -12px;
-      border-radius: 8px 16px 16px 8px;
-      background: rgba(160, 146, 130, 0.38);
-      border: 1px solid rgba(18, 18, 17, 0.18);
+      border-radius: 6px;
+      background: rgba(160, 146, 130, 0.34);
+      border: 1px solid rgba(18, 18, 17, 0.16);
       transform: translateZ(-26px);
       pointer-events: none;
-      box-shadow: 0 28px 60px rgba(18, 18, 17, 0.24);
+      box-shadow: 0 28px 60px rgba(18, 18, 17, 0.22);
     }
 
-    /* 3 METAL HALKA: Kapalıyken ~%80 görünür, açılınca %50'ye iner */
-    .binder-rings-3 {
+    /* GERÇEKÇİ 6-HALKALI (3+3) KROM MEKANİZMA (ChatGPT.jpg & Henrik Nygren.jpg referanslı) */
+    .binder-mechanism {
       position: absolute;
-      left: -44px;
-      top: 0;
-      bottom: 0;
-      width: 84px;
-      z-index: 900;
+      left: -13px;
+      top: 1.5%;
+      bottom: 1.5%;
+      width: 26px;
+      z-index: 950;
       pointer-events: none;
+      transform: translateZ(46px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Kapalıyken sol yarısı görünür; açıldıkça orta metal şerit ve 3+3 halkalar ortaya çıkar */
+      clip-path: inset(0 calc((1 - var(--ring-open, 0)) * 50%) 0 0);
+    }
+
+    /* Dikey krom metal omurga şeridi */
+    .mechanism-bar {
+      position: relative;
+      width: 12px;
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(
+        90deg,
+        #5e5a55 0%,
+        #cfcbc5 22%,
+        #ffffff 42%,
+        #8f8a82 68%,
+        #423f3b 100%
+      );
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.75),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.45),
+        2px 0 6px rgba(0, 0, 0, 0.28),
+        -2px 0 6px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Perçin / vida delikleri */
+    .mechanism-bar::before,
+    .mechanism-bar::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #666, #1f1e1c);
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.8);
+    }
+    .mechanism-bar::before { top: 2.2%; }
+    .mechanism-bar::after { bottom: 2.2%; }
+
+    .ring-group {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 13.5% 0;
-      transform-origin: center center;
-      transform:
-        translateZ(42px)
-        translateX(calc(var(--ring-open, 0) * 14px))
-        scaleX(calc(1 - (var(--ring-open, 0) * 0.28)));
-      clip-path: inset(0 calc(20% + (var(--ring-open, 0) * 30%)) 0 0);
-      transition: transform 0.12s linear, clip-path 0.12s linear;
+      height: 23%;
     }
+    .ring-group.top { top: 14%; }
+    .ring-group.bottom { bottom: 14%; }
 
-    .metal-ring {
+    /* İnce metal halka (kağıt deliklerinden geçen gerçekçi krom yay) */
+    .chrome-ring {
       position: relative;
       width: 100%;
-      height: 56px;
-      filter: drop-shadow(0 4px 7px rgba(18, 18, 17, 0.30));
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        #3f3c38 0%,
+        #a8a39b 22%,
+        #ffffff 45%,
+        #8a857e 74%,
+        #2b2926 100%
+      );
+      box-shadow:
+        0 2px 3px rgba(0, 0, 0, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
     }
-    .metal-ring svg { width: 100%; height: 100%; overflow: visible; }
 
+    /* Sayfalardaki 6 delik (3+3) */
     .punch-holes {
       position: absolute;
-      left: 8px;
+      left: 7px;
       top: 0; bottom: 0;
-      width: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16.5% 0;
+      width: 10px;
       pointer-events: none;
       z-index: 30;
     }
-    .punch-holes i {
-      display: block; width: 10px; height: 10px; border-radius: 999px;
-      background: var(--desk-base);
-      border: 1.5px solid rgba(18, 18, 17, 0.35);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    .punch-group {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 23%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .punch-group.top { top: 14%; }
+    .punch-group.bottom { bottom: 14%; }
+    .punch-group i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #232220;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
-    /* Çevrilen ağır sayfanın altındaki yığına düşen gölge */
     .cast-shadow {
       position: absolute;
       inset: 0;
-      border-radius: 3px 12px 12px 3px;
+      border-radius: 2px;
       background: linear-gradient(90deg, rgba(18, 18, 17, 0.48) 0%, rgba(18, 18, 17, 0.22) 34%, transparent 74%);
       opacity: 0;
       pointer-events: none;
@@ -238,7 +304,7 @@
       transform: translateZ(-1px);
     }
 
-    /* HER YAPRAK 200-250 GSM KARTON KALINLIĞINDA (kapak 18px, iç yapraklar 6px) */
+    /* SIFIR BOŞLUKLU 3D YAPRAK (radius kalınlığa göre küçültüldü: 2px) */
     .sheet {
       position: absolute;
       inset: 0;
@@ -246,9 +312,11 @@
       transform-style: preserve-3d;
       will-change: transform;
       --thickness: 6px;
+      --radius: 2px;
     }
     .sheet.is-cover {
-      --thickness: 18px;
+      --thickness: 14px;
+      --radius: 3px;
     }
 
     .sheet-front {
@@ -257,10 +325,10 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transform: translateZ(calc(var(--thickness) / 2));
-      border-radius: 3px 10px 10px 3px;
+      border-radius: var(--radius);
       background: var(--sheet-bg, var(--cover-face));
-      border: 1px solid rgba(18, 18, 17, 0.16);
-      box-shadow: 10px 18px 34px rgba(18, 18, 17, 0.22);
+      border: 1px solid rgba(18, 18, 17, 0.14);
+      box-shadow: 8px 14px 28px rgba(18, 18, 17, 0.20);
       overflow: hidden;
     }
 
@@ -270,21 +338,22 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transform: rotateY(180deg) translateZ(calc(var(--thickness) / 2));
-      border-radius: 10px 3px 3px 10px;
+      border-radius: var(--radius);
       background: var(--sheet-back, var(--cover-back));
-      border: 1px solid rgba(18, 18, 17, 0.15);
-      box-shadow: inset -18px 0 32px rgba(18, 18, 17, 0.14);
+      border: 1px solid rgba(18, 18, 17, 0.14);
+      box-shadow: inset -14px 0 26px rgba(18, 18, 17, 0.12);
       overflow: hidden;
     }
 
-    /* 90 DERECE TAM ORTADAYKEN BİLE GÖRÜNEN KALIN KENARLAR */
+    /* Kenar şeritleri tam merkezlenmiş — ön ve arka yüzle sıfır boşluk */
     .edge-right {
       position: absolute;
-      top: 0; right: 0;
+      top: 0;
+      right: calc(var(--thickness) / -2);
       width: var(--thickness);
       height: 100%;
-      transform-origin: right center;
-      transform: translateZ(calc(var(--thickness) / 2)) rotateY(90deg);
+      transform-origin: center center;
+      transform: rotateY(90deg);
       background: repeating-linear-gradient(
         to bottom,
         var(--stock-edge) 0px,
@@ -292,35 +361,36 @@
         var(--stock-edge-dark) 2px,
         var(--stock-edge-dark) 3px
       );
-      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.28);
     }
     .sheet.is-cover .edge-right {
       background: repeating-linear-gradient(
         to bottom,
         var(--cover-edge) 0px,
-        var(--cover-edge) 3px,
-        var(--cover-edge-dark) 3px,
-        var(--cover-edge-dark) 4px
+        var(--cover-edge) 2px,
+        var(--cover-edge-dark) 2px,
+        var(--cover-edge-dark) 3px
       );
     }
 
     .edge-top {
       position: absolute;
-      top: 0; left: 0;
+      top: calc(var(--thickness) / -2);
+      left: 0;
       width: 100%;
       height: var(--thickness);
-      transform-origin: top center;
-      transform: translateZ(calc(var(--thickness) / 2)) rotateX(90deg);
+      transform-origin: center center;
+      transform: rotateX(90deg);
       background: linear-gradient(to bottom, #e8dfd0, var(--stock-edge-dark));
     }
 
     .edge-bottom {
       position: absolute;
-      bottom: 0; left: 0;
+      bottom: calc(var(--thickness) / -2);
+      left: 0;
       width: 100%;
       height: var(--thickness);
-      transform-origin: bottom center;
-      transform: translateZ(calc(var(--thickness) / 2)) rotateX(-90deg);
+      transform-origin: center center;
+      transform: rotateX(-90deg);
       background: linear-gradient(to top, var(--stock-edge-dark), var(--stock-edge));
     }
 
@@ -330,7 +400,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Ağır kağıt ışık/gölge bükülmesi */
     .crease-shade {
       position: absolute; inset: 0; pointer-events: none; z-index: 25; opacity: 0;
       background: linear-gradient(
@@ -538,27 +607,19 @@
 
       <main class="binder-stage">
         <div class="binder-spine-shell" id="binderShell">
-          <div class="binder-rings-3" id="binderRings3" aria-hidden="true">
-            <div class="metal-ring">
-              <svg viewBox="0 0 84 56">
-                <path d="M12 10 C48 1, 72 13, 72 28 C72 43, 48 55, 12 46" fill="none" stroke="#cfd5da" stroke-width="8" stroke-linecap="round" />
-                <path d="M12 10 C48 1, 72 13, 72 28" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
-                <rect x="4" y="21" width="20" height="14" rx="3" fill="#8e969e" stroke="#121211" stroke-width="1.8" />
-              </svg>
-            </div>
-            <div class="metal-ring">
-              <svg viewBox="0 0 84 56">
-                <path d="M12 10 C48 1, 72 13, 72 28 C72 43, 48 55, 12 46" fill="none" stroke="#cfd5da" stroke-width="8" stroke-linecap="round" />
-                <path d="M12 10 C48 1, 72 13, 72 28" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
-                <rect x="4" y="21" width="20" height="14" rx="3" fill="#8e969e" stroke="#121211" stroke-width="1.8" />
-              </svg>
-            </div>
-            <div class="metal-ring">
-              <svg viewBox="0 0 84 56">
-                <path d="M12 10 C48 1, 72 13, 72 28 C72 43, 48 55, 12 46" fill="none" stroke="#cfd5da" stroke-width="8" stroke-linecap="round" />
-                <path d="M12 10 C48 1, 72 13, 72 28" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
-                <rect x="4" y="21" width="20" height="14" rx="3" fill="#8e969e" stroke="#121211" stroke-width="1.8" />
-              </svg>
+          <!-- GERÇEKÇİ 3+3 KROM MEKANİZMA -->
+          <div class="binder-mechanism" id="binderMechanism" aria-hidden="true">
+            <div class="mechanism-bar">
+              <div class="ring-group top">
+                <i class="chrome-ring"></i>
+                <i class="chrome-ring"></i>
+                <i class="chrome-ring"></i>
+              </div>
+              <div class="ring-group bottom">
+                <i class="chrome-ring"></i>
+                <i class="chrome-ring"></i>
+                <i class="chrome-ring"></i>
+              </div>
             </div>
           </div>
 
@@ -588,7 +649,7 @@
     const PAGES = [
       {
         id: "cover", nav: "Cover", folio: "00 / 2CM", issue: "Folio 2026",
-        title: "Editorial\nBinder.", note: "Kalın kapak — sağdan sola ağır biçimde açılır.",
+        title: "Editorial\nBinder.", note: "Kapalıyken halkaların yarısı görünür; açılınca orta mekanizma ortaya çıkar.",
         bg: "#efe3d8", backBg: "#dfd0c2", accent: "#f4b6d8", isCover: true, plates: 2, images: []
       },
       {
@@ -617,7 +678,7 @@
     const scrollTrack = document.getElementById("scrollTrack");
     const sheetsContainer = document.getElementById("sheetsContainer");
     const binderShell = document.getElementById("binderShell");
-    const binderRings3 = document.getElementById("binderRings3");
+    const binderMechanism = document.getElementById("binderMechanism");
     const indexStrip = document.getElementById("indexStrip");
     const progressFill = document.getElementById("progressFill");
     const castShadow = document.getElementById("castShadow");
@@ -647,7 +708,9 @@
 
       const holes = document.createElement("div");
       holes.className = "punch-holes";
-      holes.innerHTML = "<i></i><i></i><i></i>";
+      holes.innerHTML =
+        '<div class="punch-group top"><i></i><i></i><i></i></div>' +
+        '<div class="punch-group bottom"><i></i><i></i><i></i></div>';
       front.appendChild(holes);
 
       const shade = document.createElement("div");
@@ -681,7 +744,6 @@
       back.className = "sheet-back";
       sheet.appendChild(back);
 
-      /* Her yaprağa kalın karton kenarları eklenir — 90 derecede bile kaybolmaz */
       ["edge-right", "edge-top", "edge-bottom"].forEach((cls) => {
         const edge = document.createElement("div");
         edge.className = cls;
@@ -702,7 +764,6 @@
 
     function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
-    /* Ağır 200-250 gsm karton ivmesi: yavaş kalkış, ortada ağırlık, yumuşak oturma */
     function heavyStockEase(t) {
       return t < 0.5
         ? 4 * t * t * t
@@ -721,7 +782,7 @@
       const coverOpenRatio = clamp01(currentFloat);
       binderShell.classList.toggle("is-spread", coverOpenRatio > 0.05);
       binderShell.style.setProperty("--spread-shift", String(coverOpenRatio));
-      binderRings3.style.setProperty("--ring-open", coverOpenRatio.toFixed(3));
+      binderMechanism.style.setProperty("--ring-open", coverOpenRatio.toFixed(3));
 
       const tailTop = aboutTail.offsetTop;
       const enterStart = tailTop - window.innerHeight * 1.15;
@@ -745,9 +806,6 @@
         const eased = heavyStockEase(t);
         const arc = Math.sin(eased * Math.PI);
 
-        // Gerçek kitap/binder istifi:
-        // Sağ yığın: alt katmanlar translateZ ile geride, aktif sayfa en önde
-        // Sol yığın: çevrilen sayfa üstte (index yükseldikçe öne gelir)
         const baseZ = t > 0.5 ? (i * 7) : ((total - i) * 7);
         const liftZ = baseZ + arc * (isCover ? 48 : 34);
 
@@ -758,7 +816,6 @@
           return;
         }
 
-        // Çevrilirken aktif sayfa her zaman en üstte kalır
         const zOrder = t > 0.02 && t < 0.98
           ? 700 + i
           : (t >= 0.98 ? 40 + i : 20 - i);
