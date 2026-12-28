@@ -45,7 +45,7 @@
       width: 52px;
       height: 28px;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 99999;
       transform: translate(-3px, -14px);
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
       transition: transform 0.08s linear;
@@ -353,18 +353,21 @@
     .plate:hover span { transform: translateX(4px); background: var(--plate-accent, var(--yellow)); }
 
     .reader-trigger {
-      margin-top: 10px;
+      position: relative;
+      z-index: 999;
+      pointer-events: auto;
+      margin-top: 12px;
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 13px;
-      border: 1px solid var(--ink);
+      padding: 12px 14px;
+      border: 1.5px solid var(--ink);
       background: var(--yellow);
       color: var(--ink);
       font: inherit;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       transition: transform 0.2s ease, background 0.2s ease;
@@ -379,13 +382,12 @@
       color: var(--muted); border-top: 1px solid var(--hairline); padding-top: 9px;
     }
 
-    /* Yan yana PDF / Folio Okuyucu Modalı */
     .folio-modal[hidden] { display: none; }
     .folio-modal {
       position: fixed;
       inset: 0;
       z-index: 9000;
-      background: rgba(18, 18, 17, 0.78);
+      background: rgba(18, 18, 17, 0.82);
       backdrop-filter: blur(8px);
       display: grid;
       grid-template-rows: auto 1fr auto;
@@ -404,7 +406,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
-    .folio-modal__actions { display: flex; gap: 8px; }
+    .folio-modal__actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .folio-btn {
       border: 1px solid var(--ink);
       background: #fff;
@@ -414,6 +416,7 @@
       font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      text-decoration: none;
     }
     .folio-btn.is-primary { background: var(--blue); font-weight: 600; }
 
@@ -444,12 +447,25 @@
       display: flex;
       justify-content: space-between;
     }
-    .folio-slide iframe {
+    .folio-slide__pdf-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 68vh;
+    }
+    .folio-slide__pdf-wrap object {
       width: 100%;
       flex: 1;
       min-height: 68vh;
       border: 0;
       background: #fff;
+    }
+    .folio-fallback {
+      margin: auto;
+      padding: 28px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
     }
     .folio-slide__img-wrap {
       flex: 1;
@@ -578,43 +594,53 @@
     </div>
   </section>
 
-  <!-- WILD PACE Yan Yana Sayfa Kaydırmalı PDF Okuyucu -->
   <div class="folio-modal" id="wildPaceModal" hidden role="dialog" aria-modal="true" aria-label="WILD PACE Koleksiyon Okuyucu">
     <div class="folio-modal__bar">
-      <strong>WILD PACE — F/W 27-28 (30 Pages)</strong>
+      <strong>WILD PACE — F/W 27-28</strong>
       <div class="folio-modal__actions">
         <button type="button" class="folio-btn" id="prevSlideBtn">← Önceki</button>
         <button type="button" class="folio-btn is-primary" id="nextSlideBtn">Sonraki →</button>
-        <a class="folio-btn" href="Wild-Pace.pdf" target="_blank" rel="noopener">PDF Aç</a>
+        <a class="folio-btn" href="Wild-Pace_compressed.pdf" target="_blank" rel="noopener">Yeni Sekmede Aç</a>
+        <a class="folio-btn" href="Wild-Pace_compressed.pdf" download="Wild-Pace_compressed.pdf">İndir</a>
         <button type="button" class="folio-btn" id="closeModalBtn">Kapat ✕</button>
       </div>
     </div>
 
     <div class="folio-carousel" id="folioCarousel">
       <article class="folio-slide">
-        <div class="folio-slide__head"><span>WILD PACE PDF (Tüm Sayfalar)</span><span>Scroll / Kaydır</span></div>
-        <iframe src="Wild-Pace.pdf#view=FitH" title="Wild Pace PDF"></iframe>
+        <div class="folio-slide__head">
+          <span>WILD PACE PDF</span>
+          <a href="Wild-Pace_compressed.pdf" target="_blank" rel="noopener">Tam Ekran PDF</a>
+        </div>
+        <div class="folio-slide__pdf-wrap">
+          <object data="Wild-Pace_compressed.pdf#view=FitH" type="application/pdf">
+            <div class="folio-fallback">
+              PDF bu kutu içinde açılmadı.<br />
+              <a href="Wild-Pace_compressed.pdf" target="_blank" rel="noopener">PDF’i Yeni Sekmede Aç</a>
+            </div>
+          </object>
+        </div>
       </article>
       <article class="folio-slide">
-        <div class="folio-slide__head"><span>Plate 01 — Cover (Dikey)</span><span>wild-pace/wp-01-cover.jpg</span></div>
-        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-01-cover.jpg" alt="Wild Pace Cover" onerror="this.alt='JPG henüz yüklenmedi; soldaki PDF sekmesinden okuyabilirsin.'" /></div>
+        <div class="folio-slide__head"><span>Sayfa 01 — Cover</span><span>wild-pace/wp-01-cover.jpg</span></div>
+        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-01-cover.jpg" alt="Wild Pace Cover" onerror="this.alt='Görsel yüklenmemiş; soldaki PDF sekmesinden bakabilirsin.'" /></div>
       </article>
       <article class="folio-slide">
-        <div class="folio-slide__head"><span>Plate 02 — Line Up (Dikey)</span><span>wild-pace/wp-09-lineup.jpg</span></div>
-        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-09-lineup.jpg" alt="Wild Pace Line Up" onerror="this.alt='JPG henüz yüklenmedi; soldaki PDF sekmesinden okuyabilirsin.'" /></div>
+        <div class="folio-slide__head"><span>Sayfa 02 — Line Up</span><span>wild-pace/wp-09-lineup.jpg</span></div>
+        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-09-lineup.jpg" alt="Wild Pace Line Up" onerror="this.alt='Görsel yüklenmemiş; soldaki PDF sekmesinden bakabilirsin.'" /></div>
       </article>
       <article class="folio-slide">
-        <div class="folio-slide__head"><span>Plate 03 — Look 1 (Dikey)</span><span>wild-pace/wp-11-look1.jpg</span></div>
-        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-11-look1.jpg" alt="Wild Pace Look 1" onerror="this.alt='JPG henüz yüklenmedi; soldaki PDF sekmesinden okuyabilirsin.'" /></div>
+        <div class="folio-slide__head"><span>Sayfa 03 — Look 1</span><span>wild-pace/wp-11-look1.jpg</span></div>
+        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-11-look1.jpg" alt="Wild Pace Look 1" onerror="this.alt='Görsel yüklenmemiş; soldaki PDF sekmesinden bakabilirsin.'" /></div>
       </article>
       <article class="folio-slide">
-        <div class="folio-slide__head"><span>Plate 04 — Look 2 (Dikey)</span><span>wild-pace/wp-12-look2.jpg</span></div>
-        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-12-look2.jpg" alt="Wild Pace Look 2" onerror="this.alt='JPG henüz yüklenmedi; soldaki PDF sekmesinden okuyabilirsin.'" /></div>
+        <div class="folio-slide__head"><span>Sayfa 04 — Look 2</span><span>wild-pace/wp-12-look2.jpg</span></div>
+        <div class="folio-slide__img-wrap"><img src="wild-pace/wp-12-look2.jpg" alt="Wild Pace Look 2" onerror="this.alt='Görsel yüklenmemiş; soldaki PDF sekmesinden bakabilirsin.'" /></div>
       </article>
     </div>
 
     <div class="folio-modal__foot">
-      <span>Yana kaydırmak için fare tekerleğini, ok butonlarını veya yatay kaydırma çubuğunu kullan</span>
+      <span>Yana kaydırmak için Önceki / Sonraki butonlarını veya yatay kaydırmayı kullan</span>
       <span>ESC ile kapat</span>
     </div>
   </div>
@@ -629,9 +655,9 @@
       },
       {
         id: "wild-pace", nav: "01 WILD PACE", folio: "01 / F/W 27-28", issue: "6-Look Tech Pack",
-        title: "WILD PACE", note: "Alttaki kutucuğa tıklayarak koleksiyonu yana kaydırmalı aç.",
+        title: "WILD PACE", note: "Alttaki kutucuğa tıklayarak koleksiyonu aç.",
         bg: "#dfe4e6", backBg: "#cfd6d9", accent: "#9ec5f8", isCover: false, plates: 4,
-        portraitOnly: true, openReaderLabel: "WILD PACE KOLEKSİYONUNU AÇ (PDF / YANA KAYDIR) →",
+        portraitOnly: true, openReaderLabel: "WILD PACE KOLEKSİYONUNU AÇ →",
         images: [
           "wild-pace/wp-01-cover.jpg",
           "wild-pace/wp-09-lineup.jpg",
@@ -700,6 +726,15 @@
     function closeWildPaceReader() {
       wildPaceModal.hidden = true;
     }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest(".reader-trigger");
+      if (trigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        openWildPaceReader();
+      }
+    });
 
     document.getElementById("closeModalBtn").addEventListener("click", closeWildPaceReader);
     document.getElementById("prevSlideBtn").addEventListener("click", () => {
@@ -772,7 +807,6 @@
         trigger.type = "button";
         trigger.className = "reader-trigger";
         trigger.textContent = page.openReaderLabel;
-        trigger.addEventListener("click", openWildPaceReader);
         heroFolio.appendChild(trigger);
       }
 
