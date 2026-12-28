@@ -343,6 +343,15 @@
     .plate.is-empty:hover::before { transform: translateX(120%); }
     .plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .plate:hover img { transform: scale(1.06); }
+    .plate--portrait {
+      aspect-ratio: 3 / 4;
+      min-height: 0;
+      align-items: flex-end;
+    }
+    .plate--portrait img {
+      object-fit: contain;
+      background: #f5f2eb;
+    }
     .plate span {
       position: relative; z-index: 2; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
       background: rgba(255,255,255,0.9); padding: 3px 6px; border: 1px solid rgba(18,18,17,0.2);
@@ -472,10 +481,16 @@
         images: ["Sewing Classes.jpg", "indir (12).jpg"]
       },
       {
-        id: "outdoor", nav: "01 Camping", folio: "01 / 250GSM", issue: "6-Look Tech Pack",
-        title: "Camping &\nTrail-Running", note: "Soğuk taş-gri karton — CM ölçüler ve Pantone slotları.",
+        id: "wild-pace", nav: "01 Wild Pace", folio: "01 / F/W 27-28", issue: "6-Look Tech Pack",
+        title: "Wild Pace", note: "Consumer, Mood, Color, Fabric, Story, Styling, Line Up, Range Plan & Tech Packs.",
         bg: "#dfe4e6", backBg: "#cfd6d9", accent: "#9ec5f8", isCover: false, plates: 4,
-        images: ["indir (12).jpg", "indir (13).jpg", "indir (14).jpg", "indir (15).jpg"]
+        portraitOnly: true,
+        images: [
+          "wild-pace/wp-01-cover.jpg",
+          "wild-pace/wp-09-lineup.jpg",
+          "wild-pace/wp-11-look1.jpg",
+          "wild-pace/wp-12-look2.jpg"
+        ]
       },
       {
         id: "beachwear", nav: "02 Beach", folio: "02 / 250GSM", issue: "Resort Study",
@@ -562,7 +577,7 @@
       const grid = inner.querySelector(".spread-grid");
       for (let p = 0; p < page.plates; p++) {
         const plate = document.createElement("div");
-        plate.className = "plate is-empty";
+        plate.className = "plate is-empty" + (page.portraitOnly ? " plate--portrait" : "");
         const label = document.createElement("span");
         label.textContent = `Plate ${String(p + 1).padStart(2, "0")}`;
         plate.appendChild(label);
